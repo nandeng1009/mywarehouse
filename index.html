@@ -3,34 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>玄武店本周战况</title>
-    <meta name="title" content="玄武店本周战况" />
-    <meta name="application-name" content="玄武店本周战况" />
-    <meta property="og:title" content="玄武店本周战况" />
-    <meta property="og:site_name" content="玄武店本周战况" />
+    <title>玄武多维一览表</title>
+    <meta name="title" content="玄武多维一览表" />
+    <meta name="application-name" content="玄武多维一览表" />
+    <meta property="og:title" content="玄武多维一览表" />
+    <meta property="og:site_name" content="玄武多维一览表" />
     <meta property="og:type" content="website" />
-    <meta name="twitter:title" content="玄武店本周战况" />
+    <meta name="twitter:title" content="玄武多维一览表" />
     <style>
       :root {
+        color-scheme: light;
         --bg: #f2f3f5;
         --card: #ffffff;
         --ink: #191c1f;
         --muted: #6d747c;
-        --faint: #9aa1a9;
+        --faint: #767e87;
         --line: #e4e7ea;
         --bar-track: #e8eaed;
-        --tick: #8a9199;
-        --red: #c62f22;
-        --red-bg: #fdf0ee;
-        --amber: #a85a06;
-        --amber-fill: #d97706;
-        --amber-bg: #fdf6e7;
-        --blue: #1759c4;
-        --blue-bg: #edf3fd;
-        --green: #0a7a44;
-        --green-bg: #eaf7ef;
+        --tick: #6d747c;
+        --red: #ff4d4f;
+        --red-text: #cf222e;
+        --red-bg: #fff1f0;
+        --amber: #faad14;
+        --amber-text: #8a5f00;
+        --amber-bg: #fff7e6;
+        --blue: #1677ff;
+        --blue-text: #0b5ed7;
+        --blue-bg: #e8f1fe;
+        --green: #52c41a;
+        --green-text: #2e7d0a;
+        --green-bg: #f0fae6;
         --neutral-fill: #5b6672;
         --rest-bg: #f4f5f6;
         --hook-bg: #191c1f;
@@ -41,39 +45,7 @@
         --tab-on-bg: #191c1f;
         --tab-on-ink: #ffffff;
         --shadow: 0 1px 3px rgba(20, 24, 28, 0.06), 0 4px 14px rgba(20, 24, 28, 0.04);
-        --tabbar-shadow: 0 6px 14px -8px rgba(20, 24, 28, 0.25);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #101214;
-          --card: #1b1e21;
-          --ink: #eceef0;
-          --muted: #a3abb3;
-          --faint: #767e87;
-          --line: #2c3034;
-          --bar-track: #2e3236;
-          --tick: #7d858e;
-          --red: #ff8a7d;
-          --red-bg: #3a2320;
-          --amber: #f5b04c;
-          --amber-fill: #e08a1e;
-          --amber-bg: #3a2d16;
-          --blue: #84b4f5;
-          --blue-bg: #1e2c42;
-          --green: #5fce93;
-          --green-bg: #16301f;
-          --neutral-fill: #9aa6b1;
-          --rest-bg: #232629;
-          --hook-bg: #232629;
-          --hook-ink: #ffffff;
-          --hook-accent: #ffb340;
-          --tab-bg: #232629;
-          --tab-ink: #a3abb3;
-          --tab-on-bg: #eceef0;
-          --tab-on-ink: #191c1f;
-          --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
-          --tabbar-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
-        }
+        --tabbar-shadow: none;
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
@@ -81,7 +53,9 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
         font-size: 15px;
         line-height: 1.55;
       }
@@ -94,13 +68,13 @@
 
       /* ===== 顶部固定区 ===== */
       /* 标题区：主标题与下方副标题行同为左对齐、同一左缩进，间距只由主标题下边距控制 */
-      header { text-align: left; }
+      header { text-align: center; }
       header h1 {
         margin: 2px 2px 12px;
         font-size: 22px;
         font-weight: 800;
         letter-spacing: 0.01em;
-        text-align: left;
+        text-align: center;
       }
 
       .hook {
@@ -122,30 +96,35 @@
         margin: 0 2px;
         font-size: 12.5px;
         color: var(--faint);
-        text-align: left;
+        text-align: center;
       }
 
       /* ===== 主选项卡栏（底部固定） ===== */
       .tabbar {
         position: fixed;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 30;
-        width: calc(100% - 28px);
-        max-width: 612px;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       .tabs {
         display: flex;
         gap: 4px;
-        background: var(--tab-bg);
-        border-radius: 12px;
-        padding: 4px;
-        box-shadow: var(--tabbar-shadow);
+        max-width: 640px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 6px 8px;
       }
       .tab {
         flex: 1 1 0;
         min-width: 0;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         appearance: none;
         border: 0;
         background: transparent;
@@ -157,8 +136,9 @@
         border-radius: 9px;
         cursor: pointer;
         white-space: nowrap;
-        transition: background-color 0.18s ease, color 0.18s ease;
+        transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
       }
+      .tab:active { transform: scale(0.96); }
       .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
       .tab[aria-selected="true"] {
         background: var(--tab-on-bg);
@@ -171,16 +151,50 @@
       .panel { display: none; margin-top: 16px; }
       .panel.active {
         display: block;
-        animation: panel-in 0.22s ease both;
+        -webkit-animation: panel-in 0.23s ease both;
+        animation: panel-in 0.23s ease both;
+      }
+      @-webkit-keyframes panel-in {
+        from { opacity: 0; -webkit-transform: translate3d(0, 6px, 0); transform: translate3d(0, 6px, 0); }
+        to   { opacity: 1; -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
       }
       @keyframes panel-in {
-        from { opacity: 0; transform: translateY(4px); }
-        to   { opacity: 1; transform: translateY(0); }
+        from { opacity: 0; transform: translate3d(0, 6px, 0); }
+        to   { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      @-webkit-keyframes fade-in {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @-webkit-keyframes group-in {
+        from { opacity: 0; -webkit-transform: translate3d(0, 4px, 0); transform: translate3d(0, 4px, 0); }
+        to   { opacity: 1; -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+      }
+      @keyframes group-in {
+        from { opacity: 0; transform: translate3d(0, 4px, 0); }
+        to   { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .learn-group-items:not([hidden]), .hist-week-card:not([hidden]) {
+        -webkit-animation: group-in 0.22s ease both;
+        animation: group-in 0.22s ease both;
       }
       @media (prefers-reduced-motion: reduce) {
-        .panel.active { animation: none; }
-        .person.active { animation: none; }
+        .panel.active, .person.active {
+          -webkit-animation: fade-in 0.2s ease both;
+          animation: fade-in 0.2s ease both;
+        }
+        .learn-group-items:not([hidden]), .hist-week-card:not([hidden]) {
+          -webkit-animation: fade-in 0.2s ease both;
+          animation: fade-in 0.2s ease both;
+        }
         .tab, .ptab { transition: none; }
+        .tab:active, .ptab:active { transform: none; }
+        .bar .fill, .time-bar i { transition: none; }
+        .learn-chevron { transition: none; }
       }
 
       .panel-head {
@@ -271,9 +285,9 @@
       .bc-chip .bc-chip-v { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
       .bc-chip .bc-chip-s { display: block; font-size: 12px; font-weight: 600; margin-top: 1px; }
       .bc-chip.green { background: var(--green-bg); }
-      .bc-chip.green .bc-chip-v, .bc-chip.green .bc-chip-s { color: var(--green); }
+      .bc-chip.green .bc-chip-v, .bc-chip.green .bc-chip-s { color: var(--green-text); }
       .bc-chip.amber { background: var(--amber-bg); }
-      .bc-chip.amber .bc-chip-v, .bc-chip.amber .bc-chip-s { color: var(--amber); }
+      .bc-chip.amber .bc-chip-v, .bc-chip.amber .bc-chip-s { color: var(--amber-text); }
 
       /* 数据分析：开局状态小块（两块并排） */
       .bc-status {
@@ -300,9 +314,9 @@
         color: var(--ink);
       }
       .bc-status-item.green { background: var(--green-bg); }
-      .bc-status-item.green .bc-status-t { color: var(--green); }
+      .bc-status-item.green .bc-status-t { color: var(--green-text); }
       .bc-status-item.amber { background: var(--amber-bg); }
-      .bc-status-item.amber .bc-status-t { color: var(--amber); }
+      .bc-status-item.amber .bc-status-t { color: var(--amber-text); }
 
       /* 数据分析：月毛利大数块 */
       .bc-margin {
@@ -318,7 +332,7 @@
         margin-bottom: 2px;
       }
       .bc-margin-name { font-size: 13px; font-weight: 700; color: var(--muted); }
-      .bc-margin-pct { font-size: 15px; font-weight: 800; color: var(--red); }
+      .bc-margin-pct { font-size: 15px; font-weight: 800; color: var(--red-text); }
       .bc-margin-nums { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
       .bc-margin-nums .big { font-size: 30px; font-weight: 800; line-height: 1.1; }
       .bc-margin-nums .of { font-size: 14px; color: var(--muted); }
@@ -337,39 +351,40 @@
       .bc-stat .k { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
       .bc-stat .v { font-size: 16.5px; font-weight: 800; line-height: 1.25; }
       .bc-stat .s { font-size: 12px; color: var(--muted); margin-top: 1px; }
-      .bc-stat .s.green { color: var(--green); font-weight: 700; }
+      .bc-stat .s.green { color: var(--green-text); font-weight: 700; }
 
       /* ===== 回收（紧凑小块，置于本周战况最下方） ===== */
-      .recycle-head { margin-top: 16px; }
-      .recycle-compact { padding: 12px 14px; }
+      .recycle-head { margin-top: 12px; margin-bottom: 7px; }
+      .recycle-head h2 { font-size: 14.5px; }
+      .recycle-compact { padding: 9px 12px; }
       .recycle-overview {
-        font-size: 13.5px;
+        font-size: 12.5px;
         font-weight: 700;
-        line-height: 1.5;
-        padding-bottom: 8px;
+        line-height: 1.45;
+        padding-bottom: 6px;
         border-bottom: 1px solid var(--line);
       }
-      .recycle-people { list-style: none; margin: 0; padding: 6px 0 0; }
+      .recycle-people { list-style: none; margin: 0; padding: 4px 0 0; }
       .recycle-people li {
-        padding: 5px 0;
-        font-size: 12.5px;
-        line-height: 1.55;
+        padding: 3px 0;
+        font-size: 12px;
+        line-height: 1.4;
         color: var(--muted);
       }
-      .recycle-people li .rp-name { color: var(--ink); font-weight: 700; font-size: 13px; }
+      .recycle-people li .rp-name { color: var(--ink); font-weight: 700; font-size: 12.5px; }
       .recycle-people li .rp-line { display: block; }
       .recycle-overview .ro-line { display: block; }
-      .recycle-overview .ro-line + .ro-line { margin-top: 2px; }
-      .recycle-reasons { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-      .recycle-reasons h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+      .recycle-overview .ro-line + .ro-line { margin-top: 1px; }
+      .recycle-reasons { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+      .recycle-reasons h4 { margin: 0 0 3px; font-size: 12px; font-weight: 700; color: var(--muted); }
       .recycle-reasons ul { list-style: none; margin: 0; padding: 0; }
       .recycle-reasons li {
         display: flex;
         justify-content: space-between;
         gap: 12px;
-        padding: 3px 0;
-        font-size: 12.5px;
-        line-height: 1.5;
+        padding: 2px 0;
+        font-size: 12px;
+        line-height: 1.4;
         color: var(--muted);
       }
       .recycle-reasons li span:first-child { color: var(--ink); }
@@ -397,6 +412,8 @@
         width: 86%;
         background: var(--neutral-fill);
         border-radius: 99px;
+        -webkit-transition: width 0.7s ease-out;
+        transition: width 0.7s ease-out;
       }
 
       .metric { padding: 14px 0; border-top: 1px solid var(--line); }
@@ -418,10 +435,10 @@
         border-radius: 99px;
         line-height: 1.5;
       }
-      .tag.red   { color: var(--red);   background: var(--red-bg); }
-      .tag.amber { color: var(--amber); background: var(--amber-bg); }
-      .tag.blue  { color: var(--blue);  background: var(--blue-bg); }
-      .tag.green { color: var(--green); background: var(--green-bg); }
+      .tag.red   { color: var(--red-text);   background: var(--red-bg); }
+      .tag.amber { color: var(--amber-text); background: var(--amber-bg); }
+      .tag.blue  { color: var(--blue-text);  background: var(--blue-bg); }
+      .tag.green { color: var(--green-text); background: var(--green-bg); }
       .tag.rate  { color: var(--muted); background: var(--rest-bg); }
       .metric-nums {
         display: flex;
@@ -442,9 +459,11 @@
         position: absolute;
         left: 0; top: 0; bottom: 0;
         border-radius: 99px;
+        -webkit-transition: width 0.7s ease-out;
+        transition: width 0.7s ease-out;
       }
       .fill.red   { background: var(--red); }
-      .fill.amber { background: var(--amber-fill); }
+      .fill.amber { background: var(--amber); }
       .fill.blue  { background: var(--blue); }
       .fill.green { background: var(--green); }
       .fill.neutral { background: var(--neutral-fill); }
@@ -483,6 +502,10 @@
       }
       .ptab {
         flex: 1 1 0;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         appearance: none;
         border: 0;
         background: transparent;
@@ -494,8 +517,9 @@
         border-radius: 8px;
         cursor: pointer;
         white-space: nowrap;
-        transition: background-color 0.18s ease, color 0.18s ease;
+        transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
       }
+      .ptab:active { transform: scale(0.96); }
       .ptab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
       .ptab[aria-selected="true"] {
         background: var(--tab-on-bg);
@@ -506,7 +530,8 @@
       .person { display: none; }
       .person.active {
         display: block;
-        animation: panel-in 0.22s ease both;
+        -webkit-animation: panel-in 0.23s ease both;
+        animation: panel-in 0.23s ease both;
       }
 
       /* ===== 逐人卡片 ===== */
@@ -520,7 +545,7 @@
       .person-name { font-size: 17px; font-weight: 800; }
       .person-bonus { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
       .person-bonus b { font-size: 17px; font-weight: 800; color: var(--ink); }
-      .person-bonus b.neg { color: var(--red); }
+      .person-bonus b.neg { color: var(--red-text); }
       .grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -535,9 +560,9 @@
       .cell .v { font-size: 17px; font-weight: 800; line-height: 1.25; }
       .cell .v .tgt { font-size: 12.5px; font-weight: 600; color: var(--faint); }
       .cell.zero { background: var(--red-bg); }
-      .cell.zero .v { color: var(--red); }
+      .cell.zero .v { color: var(--red-text); }
       .cell.hit { background: var(--green-bg); }
-      .cell.hit .v { color: var(--green); }
+      .cell.hit .v { color: var(--green-text); }
 
       .tier {
         margin-top: 12px;
@@ -557,7 +582,44 @@
       }
       .tier-item .k { font-size: 12px; color: var(--muted); margin-bottom: 1px; }
       .tier-item .v { font-size: 15px; font-weight: 800; line-height: 1.3; }
-      .tier-item .v.green { color: var(--green); }
+      .tier-item .v.green { color: var(--green-text); }
+
+      /* 进度条刻度标签（底线/基线直接标在条下） */
+      .bar-labels { position: relative; height: 15px; margin-top: 3px; }
+      .bar-label {
+        position: absolute;
+        top: 0;
+        font-size: 11px;
+        line-height: 1.35;
+        color: var(--muted);
+        white-space: nowrap;
+        transform: translateX(-50%);
+      }
+      .bar-label.end { transform: translateX(-100%); }
+
+      /* 逐人五项小进度条（格内、按目标占比） */
+      .cell-bar { height: 6px; margin-top: 7px; }
+
+      /* 毛利台阶分段刻度条 */
+      .tier-bar-wrap { margin-bottom: 12px; }
+      .tier-bar { height: 12px; }
+      .tier-bar .seg { position: absolute; top: 0; bottom: 0; background: rgba(20, 24, 28, 0.05); }
+      .tier-bar .seg.seg-b { background: rgba(20, 24, 28, 0.1); }
+      .tier-bar .seg.seg-c { background: rgba(20, 24, 28, 0.16); border-radius: 0 99px 99px 0; }
+      .tier-bar .seg.seg-a { border-radius: 99px 0 0 99px; }
+      .tier-bar .tier-now {
+        position: absolute;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--ink);
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 3px rgba(20, 24, 28, 0.3);
+        transform: translate(-50%, -50%);
+        z-index: 2;
+      }
+      .tier-item.gap .v { font-size: 20px; }
 
       /* ===== 口径速查 ===== */
       .ref-card { margin-bottom: 12px; }
@@ -623,10 +685,15 @@
         color: var(--muted);
         font-weight: 600;
         background: var(--card);
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        z-index: 2;
       }
       thead th .d { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
       tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
       th.name, td.name {
+        position: -webkit-sticky;
         position: sticky;
         left: 0;
         background: var(--card);
@@ -637,7 +704,7 @@
         box-shadow: 1px 0 0 var(--line);
         z-index: 1;
       }
-      thead th.name { z-index: 2; }
+      thead th.name { z-index: 3; }
       td.rest { color: var(--faint); background: var(--rest-bg); font-weight: 400; }
       td .stime {
         display: block;
@@ -713,6 +780,7 @@
       /* 折叠式浏览：组头可点击（JS 增强，未启用 JS 时条目全部可见） */
       .learn-group-head.is-toggle {
         display: flex;
+        min-height: 44px;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
@@ -733,6 +801,7 @@
         font-weight: 600;
         color: var(--muted);
       }
+      .learn-group-head.is-toggle:active { background: var(--rest-bg); }
       .learn-group-head.is-toggle:focus-visible {
         outline: 2px solid var(--blue);
         outline-offset: 2px;
@@ -776,7 +845,7 @@
         padding: 10px 12px;
         border-radius: 10px;
         background: var(--amber-bg);
-        color: var(--amber);
+        color: var(--amber-text);
         font-size: 14.5px;
         font-weight: 700;
         line-height: 1.65;
@@ -786,7 +855,7 @@
         color: var(--faint);
       }
       .learn-source a {
-        color: var(--blue);
+        color: var(--blue-text);
         text-decoration: none;
         font-weight: 600;
       }
@@ -808,10 +877,10 @@
 
       <!-- 顶部固定区 -->
       <header>
-        <h1>玄武店本周战况</h1>
+        <h1>玄武多维一览表</h1>
       </header>
 
-      <p class="data-line">本周：11月8日–14日 · 数据截止：2026年11月14日 · 看板版 · 当日大概数</p>
+      <p class="data-line">本周：11月8日–14日</p>
 
 
       <!-- 模块一：本周战况 -->
@@ -833,16 +902,16 @@
             <div class="bc-status">
               <div class="bc-status-item green">
                 <span class="bc-status-t">上周收口</span>
-                <span class="bc-status-c">主机 43 台、服务连带 29、产品连带 7、睿意保 2 都过了线</span>
+                <span class="bc-status-c">主机 43 台、服务连带 28、产品连带 7、碎屏保+AC+ 8、睿意保 2 都过了底线</span>
               </div>
               <div class="bc-status-item amber">
                 <span class="bc-status-t">本周先抓</span>
-                <span class="bc-status-c">碎屏保+AC+ 上周 7 个、差 1 个没过底线，本周从第一台购机就必推</span>
+                <span class="bc-status-c">碎屏保+AC+ 上周 8 个、刚压底线，本周从第一台购机就必推</span>
               </div>
             </div>
 
             <div class="bc-chips">
-              <div class="bc-chip green"><span class="bc-chip-v">服务连带 29</span><span class="bc-chip-s">已过基线</span></div>
+              <div class="bc-chip green"><span class="bc-chip-v">服务连带 28</span><span class="bc-chip-s">已过基线</span></div>
               <div class="bc-chip green"><span class="bc-chip-v">产品连带 7</span><span class="bc-chip-s">已过底线</span></div>
               <div class="bc-chip green"><span class="bc-chip-v">睿意保 2</span><span class="bc-chip-s">已达目标</span></div>
             </div>
@@ -850,21 +919,21 @@
             <div class="bc-margin">
               <div class="bc-margin-top">
                 <span class="bc-margin-name">月毛利</span>
-                <span class="bc-margin-pct">26.3%</span>
+                <span class="bc-margin-pct">29.6%</span>
               </div>
-              <div class="bc-margin-nums"><span class="big">4.78 万</span><span class="of">/ 目标 18.18 万</span></div>
-              <div class="bar"><span class="fill red" style="width:26.3%"></span></div>
+              <div class="bc-margin-nums"><span class="big" id="margin-count" data-count="5.37" data-decimals="2" data-suffix=" 万">5.37 万</span><span class="of">/ 目标 18.18 万</span></div>
+              <div class="bar"><span class="fill red" style="width:29.6%"></span></div>
             </div>
 
             <div class="bc-stats">
               <div class="bc-stat">
                 <div class="k">李彩春</div>
-                <div class="v">1.76 万</div>
+                <div class="v">1.94 万</div>
                 <div class="s green">已过台阶一</div>
               </div>
               <div class="bc-stat">
                 <div class="k">高梓原</div>
-                <div class="v">差 3,300 元</div>
+                <div class="v">差 1,200 元</div>
                 <div class="s">离台阶一</div>
               </div>
               <div class="bc-stat">
@@ -877,10 +946,10 @@
           <div class="bc-sec">
             <h3>本周开局打法</h3>
             <ol>
-              <li>碎屏保+AC+：上周差 1 个没过底线，本周每个购机客户必讲一遍，别拖到周末补</li>
+              <li>碎屏保+AC+：上周 8 个刚压底线，本周每个购机客户必讲一遍，别拖到周末补</li>
               <li>高梓原产品连带：上周整周 0 个，今天起按最少两轮走——整套价值逐件讲完再报价格，先破零</li>
               <li>睿意保：李彩春、陈丽上周都是 0，本周各先开 1 个，不等收口周</li>
-              <li>月毛利：4.78 万、完成 26.3%，11 月已过半，保 70% 线还差 7.94 万，后半月平均每天要约 5,000 元</li>
+              <li>月毛利：5.37 万、完成 29.6%，11 月时间进度 47%，保 70% 线还差 7.35 万，后半月平均每天要约 4,900 元</li>
             </ol>
           </div>
         </div>
@@ -906,8 +975,12 @@
             </div>
             <div class="bar">
               <span class="fill amber" style="width:65.2%"></span>
-              <span class="tick" style="left:51.5%" title="底线"></span>
-              <span class="tick" style="left:75.8%" title="基线"></span>
+              <span class="tick" style="left:51.5%" title="底线 34"></span>
+              <span class="tick" style="left:75.8%" title="基线 50"></span>
+            </div>
+            <div class="bar-labels">
+              <span class="bar-label" style="left:51.5%">底线 34</span>
+              <span class="bar-label" style="left:75.8%">基线 50</span>
             </div>
             <div class="metric-sub">底线 34 · 基线 50 · 已超底线 9 台</div>
           </div>
@@ -923,8 +996,12 @@
             </div>
             <div class="bar">
               <span class="fill amber" style="width:41.2%"></span>
-              <span class="tick" style="left:23.5%" title="底线"></span>
-              <span class="tick" style="left:52.9%" title="基线"></span>
+              <span class="tick" style="left:23.5%" title="底线 4"></span>
+              <span class="tick" style="left:52.9%" title="基线 9"></span>
+            </div>
+            <div class="bar-labels">
+              <span class="bar-label" style="left:23.5%">底线 4</span>
+              <span class="bar-label" style="left:52.9%">基线 9</span>
             </div>
             <div class="metric-sub">底线 4 · 基线 9</div>
           </div>
@@ -935,13 +1012,17 @@
               <span class="tag amber">已过基线</span>
             </div>
             <div class="metric-nums">
-              <span class="done">29</span><span class="of">/ 33</span>
-              <span class="pct">完成率 88%</span>
+              <span class="done">28</span><span class="of">/ 33</span>
+              <span class="pct">完成率 85%</span>
             </div>
             <div class="bar">
-              <span class="fill amber" style="width:87.9%"></span>
-              <span class="tick" style="left:51.5%" title="底线"></span>
-              <span class="tick" style="left:75.8%" title="基线"></span>
+              <span class="fill amber" style="width:84.8%"></span>
+              <span class="tick" style="left:51.5%" title="底线 17"></span>
+              <span class="tick" style="left:75.8%" title="基线 25"></span>
+            </div>
+            <div class="bar-labels">
+              <span class="bar-label" style="left:51.5%">底线 17</span>
+              <span class="bar-label" style="left:75.8%">基线 25</span>
             </div>
             <div class="metric-sub">底线 17 · 基线 25</div>
           </div>
@@ -949,18 +1030,22 @@
           <div class="metric">
             <div class="metric-top">
               <span class="metric-name">碎屏保+AC+</span>
-              <span class="tag red">未到底线</span>
+              <span class="tag amber">已过底线</span>
             </div>
             <div class="metric-nums">
-              <span class="done">7</span><span class="of">/ 15</span>
-              <span class="pct">完成率 47%</span>
+              <span class="done">8</span><span class="of">/ 15</span>
+              <span class="pct">完成率 53%</span>
             </div>
             <div class="bar">
-              <span class="fill red" style="width:46.7%"></span>
-              <span class="tick" style="left:53.3%" title="底线"></span>
-              <span class="tick" style="left:73.3%" title="基线"></span>
+              <span class="fill amber" style="width:53.3%"></span>
+              <span class="tick" style="left:53.3%" title="底线 8"></span>
+              <span class="tick" style="left:73.3%" title="基线 11"></span>
             </div>
-            <div class="metric-sub">底线 8 · 基线 11 · 还差 1 个过底线</div>
+            <div class="bar-labels">
+              <span class="bar-label" style="left:53.3%">底线 8</span>
+              <span class="bar-label" style="left:73.3%">基线 11</span>
+            </div>
+            <div class="metric-sub">底线 8 · 基线 11 · 已达底线</div>
           </div>
 
           <div class="metric">
@@ -974,7 +1059,12 @@
             </div>
             <div class="bar">
               <span class="fill green" style="width:100%"></span>
-              <span class="tick" style="left:50%" title="底线"></span>
+              <span class="tick" style="left:50%" title="底线 1"></span>
+              <span class="tick" style="left:100%;margin-left:-2px" title="基线 2"></span>
+            </div>
+            <div class="bar-labels">
+              <span class="bar-label" style="left:50%">底线 1</span>
+              <span class="bar-label end" style="left:100%">基线 2</span>
             </div>
             <div class="metric-sub">底线 1 · 基线 2</div>
           </div>
@@ -982,13 +1072,13 @@
           <div class="metric">
             <div class="metric-top">
               <span class="metric-name">iPhone套包</span>
-              <span class="tag rate">完成率 65%</span>
+              <span class="tag rate">完成率 87%</span>
             </div>
             <div class="metric-nums">
-              <span class="done">15</span><span class="of">/ 23</span>
+              <span class="done">20</span><span class="of">/ 23</span>
             </div>
             <div class="bar">
-              <span class="fill neutral" style="width:65.2%"></span>
+              <span class="fill neutral" style="width:87%"></span>
             </div>
           </div>
 
@@ -998,25 +1088,29 @@
               <span class="tag red">落后时间进度</span>
             </div>
             <div class="metric-nums">
-              <span class="done">47,800</span><span class="of">/ 181,800 元</span>
-              <span class="pct">达成率 26.3%</span>
+              <span class="done">53,700</span><span class="of">/ 181,800 元</span>
+              <span class="pct">达成率 29.6%</span>
             </div>
             <div class="bar">
-              <span class="fill red" style="width:26.3%"></span>
-              <span class="tick" style="left:43%" title="月度时间进度"></span>
+              <span class="fill red" style="width:29.6%"></span>
+              <span class="tick" style="left:47%" title="月度时间进度 47%"></span>
               <span class="tick" style="left:70%" title="70%线"></span>
             </div>
-            <div class="metric-sub">月度时间进度 43% · 距 70% 线还差 79,400 元</div>
+            <div class="bar-labels">
+              <span class="bar-label" style="left:47%">时间进度 47%</span>
+              <span class="bar-label" style="left:70%">70%线</span>
+            </div>
+            <div class="metric-sub">月度时间进度 47% · 距 70% 线还差 73,500 元</div>
           </div>
 
           <div class="store-extra">
-            iPad <b>4/4</b> 台 · Mac <b>3/4</b> 台 · Watch <b>5/7</b> 台<br />
-            本周激励预估 <b>26 元</b>
+            iPad <b>6/4</b> 台 · Mac <b>4/4</b> 台 · Watch <b>9/7</b> 台<br />
+            本周激励预估 <b>575 元</b>
           </div>
         </div>
 
         <div class="panel-head recycle-head">
-          <h2>回收 · WK7（11月8日–14日）· 来源：回收日报 11.14</h2>
+          <h2>回收数据</h2>
         </div>
         <div class="card recycle-compact">
           <div class="recycle-overview">
@@ -1076,25 +1170,42 @@
         <div class="card person active" id="person-licc" role="tabpanel" aria-labelledby="ptab-licc">
           <div class="person-head">
             <span class="person-name">李彩春</span>
-            <span class="person-bonus">本周激励预估 <b>237 元</b></span>
+            <span class="person-bonus">本周激励预估 <b>564 元</b></span>
           </div>
           <div class="grid">
-            <div class="cell"><div class="k">主机</div><div class="v">10 <span class="tgt">/ 17</span></div></div>
-            <div class="cell"><div class="k">产品连带</div><div class="v">3 <span class="tgt">/ 5</span></div></div>
-            <div class="cell hit"><div class="k">服务连带</div><div class="v">9 <span class="tgt">/ 9</span></div></div>
-            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">1 <span class="tgt">/ 4</span></div></div>
-            <div class="cell zero"><div class="k">睿意保</div><div class="v">0 <span class="tgt">/ 1</span></div></div>
-            <div class="cell"><div class="k">iPhone套包</div><div class="v">5</div></div>
+            <div class="cell"><div class="k">主机</div><div class="v">10 <span class="tgt">/ 17</span></div><div class="bar cell-bar"><span class="fill blue" style="width:58.8%"></span></div></div>
+            <div class="cell"><div class="k">产品连带</div><div class="v">3 <span class="tgt">/ 5</span></div><div class="bar cell-bar"><span class="fill blue" style="width:60%"></span></div></div>
+            <div class="cell hit"><div class="k">服务连带</div><div class="v">9 <span class="tgt">/ 9</span></div><div class="bar cell-bar"><span class="fill green" style="width:100%"></span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 4</span></div><div class="bar cell-bar"><span class="fill blue" style="width:50%"></span></div></div>
+            <div class="cell zero"><div class="k">睿意保</div><div class="v">0 <span class="tgt">/ 1</span></div><div class="bar cell-bar"><span class="fill red" style="width:0%"></span></div></div>
+            <div class="cell"><div class="k">iPhone套包</div><div class="v">7</div></div>
           </div>
           <div class="tier">
             <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-bar-wrap">
+              <div class="bar tier-bar">
+                <span class="seg seg-a" style="left:0;width:33.333%"></span>
+                <span class="seg seg-b" style="left:33.333%;width:33.333%"></span>
+                <span class="seg seg-c" style="left:66.666%;width:33.334%"></span>
+                <span class="fill green" style="width:48.0%"></span>
+                <span class="tick" style="left:33.333%" title="台阶一 15,000"></span>
+                <span class="tick" style="left:66.666%" title="台阶二 25,000"></span>
+                <span class="tick" style="left:100%;margin-left:-2px" title="台阶三 45,000"></span>
+                <span class="tier-now" style="left:48.0%"></span>
+              </div>
+              <div class="bar-labels">
+                <span class="bar-label" style="left:33.333%">台阶一 15,000</span>
+                <span class="bar-label" style="left:66.666%">台阶二 25,000</span>
+                <span class="bar-label end" style="left:100%">台阶三 45,000</span>
+              </div>
+            </div>
             <div class="tier-grid">
-              <div class="tier-item"><div class="k">月毛利</div><div class="v">17,600 元</div></div>
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">19,400 元</div></div>
               <div class="tier-item"><div class="k">二区排名</div><div class="v">第 2 名</div></div>
               <div class="tier-item"><div class="k">当前台阶</div><div class="v green">已过台阶一</div></div>
-              <div class="tier-item"><div class="k">距台阶二还差</div><div class="v">7,400 元</div></div>
-              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 435 元</div></div>
-              <div class="tier-item"><div class="k">预估提成</div><div class="v">1,056 元</div></div>
+              <div class="tier-item gap"><div class="k">距台阶二还差</div><div class="v">5,600 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余16天）</div><div class="v">约 350 元</div></div>
+              <div class="tier-item"><div class="k">预估提成</div><div class="v">1,164 元</div></div>
             </div>
           </div>
         </div>
@@ -1102,24 +1213,41 @@
         <div class="card person" id="person-chenl" role="tabpanel" aria-labelledby="ptab-chenl" hidden>
           <div class="person-head">
             <span class="person-name">陈丽</span>
-            <span class="person-bonus">本周激励预估 <b>374 元</b></span>
+            <span class="person-bonus">本周激励预估 <b>520 元</b></span>
           </div>
           <div class="grid">
-            <div class="cell"><div class="k">主机</div><div class="v">12 <span class="tgt">/ 16</span></div></div>
-            <div class="cell"><div class="k">产品连带</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
-            <div class="cell hit"><div class="k">服务连带</div><div class="v">8 <span class="tgt">/ 8</span></div></div>
-            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
-            <div class="cell zero"><div class="k">睿意保</div><div class="v">0 <span class="tgt">/ 1</span></div></div>
+            <div class="cell"><div class="k">主机</div><div class="v">12 <span class="tgt">/ 16</span></div><div class="bar cell-bar"><span class="fill blue" style="width:75%"></span></div></div>
+            <div class="cell"><div class="k">产品连带</div><div class="v">2 <span class="tgt">/ 4</span></div><div class="bar cell-bar"><span class="fill blue" style="width:50%"></span></div></div>
+            <div class="cell hit"><div class="k">服务连带</div><div class="v">8 <span class="tgt">/ 8</span></div><div class="bar cell-bar"><span class="fill green" style="width:100%"></span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 4</span></div><div class="bar cell-bar"><span class="fill blue" style="width:50%"></span></div></div>
+            <div class="cell zero"><div class="k">睿意保</div><div class="v">0 <span class="tgt">/ 1</span></div><div class="bar cell-bar"><span class="fill red" style="width:0%"></span></div></div>
             <div class="cell"><div class="k">iPhone套包</div><div class="v">6</div></div>
           </div>
           <div class="tier">
             <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-bar-wrap">
+              <div class="bar tier-bar">
+                <span class="seg seg-a" style="left:0;width:33.333%"></span>
+                <span class="seg seg-b" style="left:33.333%;width:33.333%"></span>
+                <span class="seg seg-c" style="left:66.666%;width:33.334%"></span>
+                <span class="fill blue" style="width:21.6%"></span>
+                <span class="tick" style="left:33.333%" title="台阶一 15,000"></span>
+                <span class="tick" style="left:66.666%" title="台阶二 25,000"></span>
+                <span class="tick" style="left:100%;margin-left:-2px" title="台阶三 45,000"></span>
+                <span class="tier-now" style="left:21.6%"></span>
+              </div>
+              <div class="bar-labels">
+                <span class="bar-label" style="left:33.333%">台阶一 15,000</span>
+                <span class="bar-label" style="left:66.666%">台阶二 25,000</span>
+                <span class="bar-label end" style="left:100%">台阶三 45,000</span>
+              </div>
+            </div>
             <div class="tier-grid">
-              <div class="tier-item"><div class="k">月毛利</div><div class="v">9,200 元</div></div>
-              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 20 名</div></div>
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">9,700 元</div></div>
+              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 24 名</div></div>
               <div class="tier-item"><div class="k">当前台阶</div><div class="v">未上台阶</div></div>
-              <div class="tier-item"><div class="k">距台阶一还差</div><div class="v">5,800 元</div></div>
-              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 341 元</div></div>
+              <div class="tier-item gap"><div class="k">距台阶一还差</div><div class="v">5,300 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余16天）</div><div class="v">约 331 元</div></div>
               <div class="tier-item"><div class="k">预估提成</div><div class="v">0 元</div></div>
             </div>
           </div>
@@ -1128,24 +1256,41 @@
         <div class="card person" id="person-zhangqq" role="tabpanel" aria-labelledby="ptab-zhangqq" hidden>
           <div class="person-head">
             <span class="person-name">张倩倩</span>
-            <span class="person-bonus">本周激励预估 <b>27 元</b></span>
+            <span class="person-bonus">本周激励预估 <b>205 元</b></span>
           </div>
           <div class="grid">
-            <div class="cell"><div class="k">主机</div><div class="v">9 <span class="tgt">/ 17</span></div></div>
-            <div class="cell"><div class="k">产品连带</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
-            <div class="cell"><div class="k">服务连带</div><div class="v">6 <span class="tgt">/ 8</span></div></div>
-            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
-            <div class="cell hit"><div class="k">睿意保</div><div class="v">1 <span class="tgt">/ 1</span></div></div>
-            <div class="cell"><div class="k">iPhone套包</div><div class="v">1</div></div>
+            <div class="cell"><div class="k">主机</div><div class="v">9 <span class="tgt">/ 17</span></div><div class="bar cell-bar"><span class="fill blue" style="width:52.9%"></span></div></div>
+            <div class="cell"><div class="k">产品连带</div><div class="v">2 <span class="tgt">/ 4</span></div><div class="bar cell-bar"><span class="fill blue" style="width:50%"></span></div></div>
+            <div class="cell"><div class="k">服务连带</div><div class="v">5 <span class="tgt">/ 8</span></div><div class="bar cell-bar"><span class="fill blue" style="width:62.5%"></span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 4</span></div><div class="bar cell-bar"><span class="fill blue" style="width:50%"></span></div></div>
+            <div class="cell hit"><div class="k">睿意保</div><div class="v">1 <span class="tgt">/ 1</span></div><div class="bar cell-bar"><span class="fill green" style="width:100%"></span></div></div>
+            <div class="cell"><div class="k">iPhone套包</div><div class="v">3</div></div>
           </div>
           <div class="tier">
             <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-bar-wrap">
+              <div class="bar tier-bar">
+                <span class="seg seg-a" style="left:0;width:33.333%"></span>
+                <span class="seg seg-b" style="left:33.333%;width:33.333%"></span>
+                <span class="seg seg-c" style="left:66.666%;width:33.334%"></span>
+                <span class="fill blue" style="width:24.0%"></span>
+                <span class="tick" style="left:33.333%" title="台阶一 15,000"></span>
+                <span class="tick" style="left:66.666%" title="台阶二 25,000"></span>
+                <span class="tick" style="left:100%;margin-left:-2px" title="台阶三 45,000"></span>
+                <span class="tier-now" style="left:24.0%"></span>
+              </div>
+              <div class="bar-labels">
+                <span class="bar-label" style="left:33.333%">台阶一 15,000</span>
+                <span class="bar-label" style="left:66.666%">台阶二 25,000</span>
+                <span class="bar-label end" style="left:100%">台阶三 45,000</span>
+              </div>
+            </div>
             <div class="tier-grid">
-              <div class="tier-item"><div class="k">月毛利</div><div class="v">9,300 元</div></div>
-              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 19 名</div></div>
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">10,800 元</div></div>
+              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 15 名</div></div>
               <div class="tier-item"><div class="k">当前台阶</div><div class="v">未上台阶</div></div>
-              <div class="tier-item"><div class="k">距台阶一还差</div><div class="v">5,700 元</div></div>
-              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 335 元</div></div>
+              <div class="tier-item gap"><div class="k">距台阶一还差</div><div class="v">4,200 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余16天）</div><div class="v">约 263 元</div></div>
               <div class="tier-item"><div class="k">预估提成</div><div class="v">0 元</div></div>
             </div>
           </div>
@@ -1154,24 +1299,41 @@
         <div class="card person" id="person-gaozy" role="tabpanel" aria-labelledby="ptab-gaozy" hidden>
           <div class="person-head">
             <span class="person-name">高梓原</span>
-            <span class="person-bonus">本周激励预估 <b class="neg">-30 元</b></span>
+            <span class="person-bonus">本周激励预估 <b>401 元</b></span>
           </div>
           <div class="grid">
-            <div class="cell"><div class="k">主机</div><div class="v">12 <span class="tgt">/ 16</span></div></div>
-            <div class="cell zero"><div class="k">产品连带</div><div class="v">0 <span class="tgt">/ 4</span></div></div>
-            <div class="cell"><div class="k">服务连带</div><div class="v">6 <span class="tgt">/ 8</span></div></div>
-            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 3</span></div></div>
-            <div class="cell hit"><div class="k">睿意保</div><div class="v">1 <span class="tgt">/ 1</span></div></div>
-            <div class="cell"><div class="k">iPhone套包</div><div class="v">3</div></div>
+            <div class="cell"><div class="k">主机</div><div class="v">12 <span class="tgt">/ 16</span></div><div class="bar cell-bar"><span class="fill blue" style="width:75%"></span></div></div>
+            <div class="cell zero"><div class="k">产品连带</div><div class="v">0 <span class="tgt">/ 4</span></div><div class="bar cell-bar"><span class="fill red" style="width:0%"></span></div></div>
+            <div class="cell"><div class="k">服务连带</div><div class="v">6 <span class="tgt">/ 8</span></div><div class="bar cell-bar"><span class="fill blue" style="width:75%"></span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 3</span></div><div class="bar cell-bar"><span class="fill blue" style="width:66.7%"></span></div></div>
+            <div class="cell hit"><div class="k">睿意保</div><div class="v">1 <span class="tgt">/ 1</span></div><div class="bar cell-bar"><span class="fill green" style="width:100%"></span></div></div>
+            <div class="cell"><div class="k">iPhone套包</div><div class="v">4</div></div>
           </div>
           <div class="tier">
             <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-bar-wrap">
+              <div class="bar tier-bar">
+                <span class="seg seg-a" style="left:0;width:33.333%"></span>
+                <span class="seg seg-b" style="left:33.333%;width:33.333%"></span>
+                <span class="seg seg-c" style="left:66.666%;width:33.334%"></span>
+                <span class="fill blue" style="width:30.7%"></span>
+                <span class="tick" style="left:33.333%" title="台阶一 15,000"></span>
+                <span class="tick" style="left:66.666%" title="台阶二 25,000"></span>
+                <span class="tick" style="left:100%;margin-left:-2px" title="台阶三 45,000"></span>
+                <span class="tier-now" style="left:30.7%"></span>
+              </div>
+              <div class="bar-labels">
+                <span class="bar-label" style="left:33.333%">台阶一 15,000</span>
+                <span class="bar-label" style="left:66.666%">台阶二 25,000</span>
+                <span class="bar-label end" style="left:100%">台阶三 45,000</span>
+              </div>
+            </div>
             <div class="tier-grid">
-              <div class="tier-item"><div class="k">月毛利</div><div class="v">11,700 元</div></div>
-              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 10 名</div></div>
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">13,800 元</div></div>
+              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 9 名</div></div>
               <div class="tier-item"><div class="k">当前台阶</div><div class="v">未上台阶</div></div>
-              <div class="tier-item"><div class="k">距台阶一还差</div><div class="v">3,300 元</div></div>
-              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 194 元</div></div>
+              <div class="tier-item gap"><div class="k">距台阶一还差</div><div class="v">1,200 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余16天）</div><div class="v">约 75 元</div></div>
               <div class="tier-item"><div class="k">预估提成</div><div class="v">0 元</div></div>
             </div>
           </div>
@@ -1436,8 +1598,8 @@
       </section>
 
       <footer>
-        数据截止：2026年11月14日 · 看板版 · 当日大概数<br />
-        最近更新：2026-11-15 00:24
+        数据截止：2026年11月14日 · 公司版 · 准确数<br />
+        最近更新：2026-11-15 14:05
       </footer>
 
       <!-- 主选项卡栏（底部固定） -->
@@ -1604,6 +1766,45 @@
               }
             });
           });
+        })();
+
+        /* 进度条入场生长 + 首屏月毛利大数字滚动计数；
+           prefers-reduced-motion 时不做动画、直接显示终值 */
+        (function initMotion() {
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (!reduce) {
+            var fills = Array.prototype.slice.call(document.querySelectorAll('.bar .fill'));
+            var timeFill = document.querySelector('.time-bar i');
+            if (timeFill) fills.push(timeFill);
+            var targets = fills.map(function (el) { return el.style.width; });
+            fills.forEach(function (el) { el.style.width = '0%'; });
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                fills.forEach(function (el, i) { el.style.width = targets[i]; });
+              });
+            });
+          }
+
+          var counter = document.getElementById('margin-count');
+          if (counter && !reduce) {
+            var end = parseFloat(counter.getAttribute('data-count'));
+            var decimals = parseInt(counter.getAttribute('data-decimals'), 10) || 0;
+            var suffix = counter.getAttribute('data-suffix') || '';
+            if (!isNaN(end)) {
+              var startTs = null;
+              var duration = 1000;
+              var frame = function (ts) {
+                if (startTs === null) startTs = ts;
+                var t = Math.min((ts - startTs) / duration, 1);
+                var eased = 1 - Math.pow(1 - t, 3);
+                counter.textContent = (end * eased).toFixed(decimals) + suffix;
+                if (t < 1) { requestAnimationFrame(frame); }
+                else { counter.textContent = end.toFixed(decimals) + suffix; }
+              };
+              requestAnimationFrame(frame);
+            }
+          }
         })();
       })();
     </script>
