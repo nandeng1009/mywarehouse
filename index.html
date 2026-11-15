@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>玄武店本周战况</title>
+    <meta name="title" content="玄武店本周战况" />
+    <meta name="application-name" content="玄武店本周战况" />
+    <meta property="og:title" content="玄武店本周战况" />
+    <meta property="og:site_name" content="玄武店本周战况" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:title" content="玄武店本周战况" />
+    <style>
+      :root {
+        --bg: #f2f3f5;
+        --card: #ffffff;
+        --ink: #191c1f;
+        --muted: #6d747c;
+        --faint: #9aa1a9;
+        --line: #e4e7ea;
+        --bar-track: #e8eaed;
+        --tick: #8a9199;
+        --red: #c62f22;
+        --red-bg: #fdf0ee;
+        --amber: #a85a06;
+        --amber-fill: #d97706;
+        --amber-bg: #fdf6e7;
+        --blue: #1759c4;
+        --blue-bg: #edf3fd;
+        --green: #0a7a44;
+        --green-bg: #eaf7ef;
+        --neutral-fill: #5b6672;
+        --rest-bg: #f4f5f6;
+        --hook-bg: #191c1f;
+        --hook-ink: #ffffff;
+        --hook-accent: #ffb340;
+        --tab-bg: #e9ebee;
+        --tab-ink: #5b6672;
+        --tab-on-bg: #191c1f;
+        --tab-on-ink: #ffffff;
+        --shadow: 0 1px 3px rgba(20, 24, 28, 0.06), 0 4px 14px rgba(20, 24, 28, 0.04);
+        --tabbar-shadow: 0 6px 14px -8px rgba(20, 24, 28, 0.25);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101214;
+          --card: #1b1e21;
+          --ink: #eceef0;
+          --muted: #a3abb3;
+          --faint: #767e87;
+          --line: #2c3034;
+          --bar-track: #2e3236;
+          --tick: #7d858e;
+          --red: #ff8a7d;
+          --red-bg: #3a2320;
+          --amber: #f5b04c;
+          --amber-fill: #e08a1e;
+          --amber-bg: #3a2d16;
+          --blue: #84b4f5;
+          --blue-bg: #1e2c42;
+          --green: #5fce93;
+          --green-bg: #16301f;
+          --neutral-fill: #9aa6b1;
+          --rest-bg: #232629;
+          --hook-bg: #232629;
+          --hook-ink: #ffffff;
+          --hook-accent: #ffb340;
+          --tab-bg: #232629;
+          --tab-ink: #a3abb3;
+          --tab-on-bg: #eceef0;
+          --tab-on-ink: #191c1f;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+          --tabbar-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 20px 14px 112px;
+      }
+      button { font-family: inherit; }
+
+      /* ===== 顶部固定区 ===== */
+      /* 标题区：主标题与下方副标题行同为左对齐、同一左缩进，间距只由主标题下边距控制 */
+      header { text-align: left; }
+      header h1 {
+        margin: 2px 2px 12px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        text-align: left;
+      }
+
+      .hook {
+        background: var(--hook-bg);
+        color: var(--hook-ink);
+        border-radius: 14px;
+        padding: 20px 18px;
+        box-shadow: var(--shadow);
+      }
+      .hook p {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1.6;
+      }
+      .hook .num { color: var(--hook-accent); white-space: nowrap; }
+
+      .data-line {
+        margin: 0 2px;
+        font-size: 12.5px;
+        color: var(--faint);
+        text-align: left;
+      }
+
+      /* ===== 主选项卡栏（底部固定） ===== */
+      .tabbar {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 30;
+        width: calc(100% - 28px);
+        max-width: 612px;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        background: var(--tab-bg);
+        border-radius: 12px;
+        padding: 4px;
+        box-shadow: var(--tabbar-shadow);
+      }
+      .tab {
+        flex: 1 1 0;
+        min-width: 0;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--tab-ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        padding: 10px 0;
+        border-radius: 9px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+      .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      .tab[aria-selected="true"] {
+        background: var(--tab-on-bg);
+        color: var(--tab-on-ink);
+        font-weight: 800;
+        box-shadow: 0 1px 4px rgba(20, 24, 28, 0.25);
+      }
+
+      /* ===== 面板 ===== */
+      .panel { display: none; margin-top: 16px; }
+      .panel.active {
+        display: block;
+        animation: panel-in 0.22s ease both;
+      }
+      @keyframes panel-in {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .panel.active { animation: none; }
+        .person.active { animation: none; }
+        .tab, .ptab { transition: none; }
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0 2px 10px;
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .panel-head .note {
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      /* ===== 每日播报 ===== */
+      .broadcast { margin-bottom: 16px; }
+      .broadcast .bc-sec { margin-bottom: 14px; }
+      .broadcast .bc-sec:last-child { margin-bottom: 0; }
+      .broadcast .bc-sec h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .broadcast .bc-sec h3 .bc-note {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .broadcast .bc-sec p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.7;
+      }
+      .broadcast .bc-sec ul,
+      .broadcast .bc-sec ol {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 14.5px;
+        line-height: 1.7;
+      }
+      .broadcast .bc-sec li { margin-bottom: 4px; }
+      .broadcast .bc-sec li:last-child { margin-bottom: 0; }
+      .broadcast .bc-sec b { font-weight: 800; }
+      .broadcast ul.wx { list-style: none; padding-left: 0; }
+      .broadcast ul.wx li { margin-bottom: 6px; }
+
+      /* 数据分析：进度条 */
+      .bc-bars { margin-bottom: 12px; }
+      .bc-bar-row { margin-bottom: 12px; }
+      .bc-bar-row:last-child { margin-bottom: 0; }
+      .bc-bar-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .bc-bar-name { font-size: 15px; font-weight: 700; }
+      .bc-bar-nums { font-size: 13.5px; color: var(--muted); }
+      .bc-bar-nums b { font-size: 15px; color: var(--ink); }
+      .bc-bar-top .tag { margin-left: auto; font-size: 12.5px; padding: 3px 10px; }
+
+      /* 数据分析：状态小块 */
+      .bc-chips {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .bc-chip {
+        border-radius: 10px;
+        padding: 9px 10px;
+        text-align: center;
+      }
+      .bc-chip .bc-chip-v { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+      .bc-chip .bc-chip-s { display: block; font-size: 12px; font-weight: 600; margin-top: 1px; }
+      .bc-chip.green { background: var(--green-bg); }
+      .bc-chip.green .bc-chip-v, .bc-chip.green .bc-chip-s { color: var(--green); }
+      .bc-chip.amber { background: var(--amber-bg); }
+      .bc-chip.amber .bc-chip-v, .bc-chip.amber .bc-chip-s { color: var(--amber); }
+
+      /* 数据分析：开局状态小块（两块并排） */
+      .bc-status {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .bc-status-item {
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .bc-status-item .bc-status-t {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 800;
+        line-height: 1.3;
+        margin-bottom: 3px;
+      }
+      .bc-status-item .bc-status-c {
+        display: block;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--ink);
+      }
+      .bc-status-item.green { background: var(--green-bg); }
+      .bc-status-item.green .bc-status-t { color: var(--green); }
+      .bc-status-item.amber { background: var(--amber-bg); }
+      .bc-status-item.amber .bc-status-t { color: var(--amber); }
+
+      /* 数据分析：月毛利大数块 */
+      .bc-margin {
+        border-radius: 10px;
+        background: var(--rest-bg);
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .bc-margin-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 2px;
+      }
+      .bc-margin-name { font-size: 13px; font-weight: 700; color: var(--muted); }
+      .bc-margin-pct { font-size: 15px; font-weight: 800; color: var(--red); }
+      .bc-margin-nums { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+      .bc-margin-nums .big { font-size: 30px; font-weight: 800; line-height: 1.1; }
+      .bc-margin-nums .of { font-size: 14px; color: var(--muted); }
+
+      /* 数据分析：三个小数字块 */
+      .bc-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .bc-stat {
+        border-radius: 10px;
+        background: var(--rest-bg);
+        padding: 9px 10px;
+      }
+      .bc-stat .k { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+      .bc-stat .v { font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+      .bc-stat .s { font-size: 12px; color: var(--muted); margin-top: 1px; }
+      .bc-stat .s.green { color: var(--green); font-weight: 700; }
+
+      /* ===== 回收（紧凑小块，置于本周战况最下方） ===== */
+      .recycle-head { margin-top: 16px; }
+      .recycle-compact { padding: 12px 14px; }
+      .recycle-overview {
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1.5;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      .recycle-people { list-style: none; margin: 0; padding: 6px 0 0; }
+      .recycle-people li {
+        padding: 5px 0;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .recycle-people li .rp-name { color: var(--ink); font-weight: 700; font-size: 13px; }
+      .recycle-people li .rp-line { display: block; }
+      .recycle-overview .ro-line { display: block; }
+      .recycle-overview .ro-line + .ro-line { margin-top: 2px; }
+      .recycle-reasons { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+      .recycle-reasons h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+      .recycle-reasons ul { list-style: none; margin: 0; padding: 0; }
+      .recycle-reasons li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 3px 0;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .recycle-reasons li span:first-child { color: var(--ink); }
+      .recycle-reasons li .cnt { font-weight: 700; white-space: nowrap; color: var(--ink); }
+
+      /* ===== 全店进度 ===== */
+      .time-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .time-row .label { font-size: 14px; font-weight: 600; }
+      .time-row .val { font-size: 20px; font-weight: 800; }
+      .time-bar {
+        height: 8px;
+        border-radius: 99px;
+        background: var(--bar-track);
+        overflow: hidden;
+        margin-bottom: 4px;
+      }
+      .time-bar i {
+        display: block;
+        height: 100%;
+        width: 86%;
+        background: var(--neutral-fill);
+        border-radius: 99px;
+      }
+
+      .metric { padding: 14px 0; border-top: 1px solid var(--line); }
+      .metric:first-of-type { border-top: none; padding-top: 10px; }
+      .metric:last-of-type { padding-bottom: 2px; }
+      .metric-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .metric-name { font-size: 15px; font-weight: 700; }
+      .tag {
+        flex: none;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 99px;
+        line-height: 1.5;
+      }
+      .tag.red   { color: var(--red);   background: var(--red-bg); }
+      .tag.amber { color: var(--amber); background: var(--amber-bg); }
+      .tag.blue  { color: var(--blue);  background: var(--blue-bg); }
+      .tag.green { color: var(--green); background: var(--green-bg); }
+      .tag.rate  { color: var(--muted); background: var(--rest-bg); }
+      .metric-nums {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .metric-nums .done { font-size: 26px; font-weight: 800; line-height: 1; }
+      .metric-nums .of { font-size: 14px; color: var(--muted); }
+      .metric-nums .pct { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--muted); }
+      .bar {
+        position: relative;
+        height: 10px;
+        border-radius: 99px;
+        background: var(--bar-track);
+      }
+      .bar .fill {
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        border-radius: 99px;
+      }
+      .fill.red   { background: var(--red); }
+      .fill.amber { background: var(--amber-fill); }
+      .fill.blue  { background: var(--blue); }
+      .fill.green { background: var(--green); }
+      .fill.neutral { background: var(--neutral-fill); }
+      .bar .tick {
+        position: absolute;
+        top: -3px;
+        width: 2px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--tick);
+        transform: translateX(-1px);
+      }
+      .metric-sub {
+        margin-top: 6px;
+        font-size: 12.5px;
+        color: var(--faint);
+      }
+      .store-extra {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .store-extra b { color: var(--ink); font-weight: 700; }
+
+      /* ===== 人名小选项卡 ===== */
+      .ptabs {
+        display: flex;
+        gap: 4px;
+        background: var(--tab-bg);
+        border-radius: 11px;
+        padding: 4px;
+        margin-bottom: 14px;
+      }
+      .ptab {
+        flex: 1 1 0;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--tab-ink);
+        font-size: 14.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        padding: 8px 2px;
+        border-radius: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+      .ptab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      .ptab[aria-selected="true"] {
+        background: var(--tab-on-bg);
+        color: var(--tab-on-ink);
+        font-weight: 800;
+        box-shadow: 0 1px 4px rgba(20, 24, 28, 0.25);
+      }
+      .person { display: none; }
+      .person.active {
+        display: block;
+        animation: panel-in 0.22s ease both;
+      }
+
+      /* ===== 逐人卡片 ===== */
+      .person-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .person-name { font-size: 17px; font-weight: 800; }
+      .person-bonus { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+      .person-bonus b { font-size: 17px; font-weight: 800; color: var(--ink); }
+      .person-bonus b.neg { color: var(--red); }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .cell {
+        border-radius: 10px;
+        background: var(--rest-bg);
+        padding: 9px 10px;
+      }
+      .cell .k { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+      .cell .v { font-size: 17px; font-weight: 800; line-height: 1.25; }
+      .cell .v .tgt { font-size: 12.5px; font-weight: 600; color: var(--faint); }
+      .cell.zero { background: var(--red-bg); }
+      .cell.zero .v { color: var(--red); }
+      .cell.hit { background: var(--green-bg); }
+      .cell.hit .v { color: var(--green); }
+
+      .tier {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .tier-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px 10px;
+      }
+      .tier-item .k { font-size: 12px; color: var(--muted); margin-bottom: 1px; }
+      .tier-item .v { font-size: 15px; font-weight: 800; line-height: 1.3; }
+      .tier-item .v.green { color: var(--green); }
+
+      /* ===== 口径速查 ===== */
+      .ref-card { margin-bottom: 12px; }
+      .ref-card:last-child { margin-bottom: 0; }
+      .ref-card h3 {
+        margin: 0 0 8px;
+        font-size: 15.5px;
+        font-weight: 800;
+      }
+      .ref-card p {
+        margin: 0 0 6px;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+      .ref-card p:last-child { margin-bottom: 0; }
+      .ref-card ul {
+        margin: 0 0 6px;
+        padding-left: 18px;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .ref-card ul:last-child { margin-bottom: 0; }
+      .ref-card .dim { color: var(--muted); }
+
+      /* ===== 历史周（口径速查页底部，折叠分组与每日一学历史分组同款） ===== */
+      .hist-head { margin-top: 20px; }
+      .hist-week-card { padding: 12px 14px; }
+      .hist-week-card[hidden] { display: none; }
+      .hist-week-card p {
+        margin: 0 0 5px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .hist-week-card p:last-child { margin-bottom: 0; }
+      .hist-week-card p b { color: var(--ink); font-weight: 700; }
+
+      /* ===== 排班表 ===== */
+      .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        min-width: 560px;
+        font-size: 14px;
+      }
+      th, td {
+        padding: 10px 6px;
+        text-align: center;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--line);
+      }
+      thead th {
+        font-size: 12.5px;
+        color: var(--muted);
+        font-weight: 600;
+        background: var(--card);
+      }
+      thead th .d { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
+      tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+      th.name, td.name {
+        position: sticky;
+        left: 0;
+        background: var(--card);
+        font-weight: 700;
+        text-align: left;
+        padding-left: 14px;
+        padding-right: 10px;
+        box-shadow: 1px 0 0 var(--line);
+        z-index: 1;
+      }
+      thead th.name { z-index: 2; }
+      td.rest { color: var(--faint); background: var(--rest-bg); font-weight: 400; }
+      td .stime {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      /* ===== 运营数据 ===== */
+      .ops-card { margin-bottom: 12px; }
+      .ops-card:last-child { margin-bottom: 0; }
+      .ops-card h3 {
+        margin: 0 0 2px;
+        font-size: 15.5px;
+        font-weight: 800;
+      }
+      .ops-period {
+        margin: 0 0 12px;
+        font-size: 12.5px;
+        color: var(--faint);
+      }
+      .ops-table {
+        width: 100%;
+        min-width: 0;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      .ops-table th, .ops-table td {
+        padding: 8px 4px;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .ops-table th:first-child, .ops-table td:first-child {
+        text-align: left;
+        padding-left: 2px;
+        font-weight: 700;
+      }
+      .ops-table thead th {
+        font-size: 12.5px;
+        color: var(--muted);
+        font-weight: 600;
+        background: transparent;
+      }
+      .ops-table thead th:first-child { font-weight: 600; }
+      .ops-table tbody tr:last-child td { border-bottom: none; }
+      .ops-table td.num { font-weight: 800; }
+      .ops-table td.dim { color: var(--faint); font-weight: 400; }
+      .ops-foot {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .ops-foot b { color: var(--ink); font-weight: 700; }
+
+      /* ===== 学习 ===== */
+      .learn-empty {
+        font-size: 14.5px;
+        color: var(--muted);
+        text-align: center;
+        padding: 10px 0;
+      }
+      .learn-group-head {
+        margin: 18px 2px 10px;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .learn-group-head:first-of-type { margin-top: 0; }
+      /* 折叠式浏览：组头可点击（JS 增强，未启用 JS 时条目全部可见） */
+      .learn-group-head.is-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: calc(100% - 4px);
+        padding: 10px 12px;
+        margin-left: 0;
+        margin-right: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        color: var(--ink);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .learn-group-head.is-toggle .learn-group-label { white-space: nowrap; }
+      .learn-group-head.is-toggle .learn-group-count {
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .learn-group-head.is-toggle:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .learn-chevron {
+        flex: none;
+        width: 9px;
+        height: 9px;
+        border-right: 2px solid var(--muted);
+        border-bottom: 2px solid var(--muted);
+        transform: rotate(45deg) translate(-1px, -1px);
+        transition: transform 0.18s ease;
+      }
+      .learn-group-head.is-toggle[aria-expanded="false"] .learn-chevron {
+        transform: rotate(-45deg) translate(-1px, 1px);
+      }
+      .learn-group-items[hidden] { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .learn-chevron { transition: none; }
+      }
+      .learn-card { margin-bottom: 12px; }
+      .learn-title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .learn-title {
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.45;
+      }
+      .learn-body {
+        margin: 0 0 10px;
+        font-size: 14.5px;
+        line-height: 1.75;
+      }
+      .learn-usage {
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--amber-bg);
+        color: var(--amber);
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.65;
+      }
+      .learn-source {
+        font-size: 13px;
+        color: var(--faint);
+      }
+      .learn-source a {
+        color: var(--blue);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .learn-source a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+      /* ===== 页脚 ===== */
+      footer {
+        margin-top: 24px;
+        padding: 0 2px;
+        font-size: 12.5px;
+        color: var(--faint);
+        line-height: 1.7;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- 顶部固定区 -->
+      <header>
+        <h1>玄武店本周战况</h1>
+      </header>
+
+      <p class="data-line">本周：11月8日–14日 · 数据截止：2026年11月14日 · 看板版 · 当日大概数</p>
+
+
+      <!-- 模块一：本周战况 -->
+      <section class="panel active" id="panel-store" role="tabpanel" aria-labelledby="tab-store">
+        <div class="panel-head">
+          <h2>每日播报 · 11月15日（周日）</h2>
+        </div>
+        <div class="card broadcast">
+          <div class="bc-sec">
+            <h3>天气</h3>
+            <ul class="wx">
+              <li><b>今天 11/15（周日）</b>：多云，11~18℃，基本无雨——新一周第一天，全员到岗，自然客流和邀约都抓得住</li>
+              <li><b>明天 11/16（周一）</b>：多云到阴，11~18℃，降雨概率低——回访照常排；本周三起明显降温，邀约时顺带提醒顾客</li>
+            </ul>
+          </div>
+          <div class="bc-sec">
+            <h3>数据分析 <span class="bc-note">（新一周开局 · 11月15日–21日）</span></h3>
+
+            <div class="bc-status">
+              <div class="bc-status-item green">
+                <span class="bc-status-t">上周收口</span>
+                <span class="bc-status-c">主机 43 台、服务连带 29、产品连带 7、睿意保 2 都过了线</span>
+              </div>
+              <div class="bc-status-item amber">
+                <span class="bc-status-t">本周先抓</span>
+                <span class="bc-status-c">碎屏保+AC+ 上周 7 个、差 1 个没过底线，本周从第一台购机就必推</span>
+              </div>
+            </div>
+
+            <div class="bc-chips">
+              <div class="bc-chip green"><span class="bc-chip-v">服务连带 29</span><span class="bc-chip-s">已过基线</span></div>
+              <div class="bc-chip green"><span class="bc-chip-v">产品连带 7</span><span class="bc-chip-s">已过底线</span></div>
+              <div class="bc-chip green"><span class="bc-chip-v">睿意保 2</span><span class="bc-chip-s">已达目标</span></div>
+            </div>
+
+            <div class="bc-margin">
+              <div class="bc-margin-top">
+                <span class="bc-margin-name">月毛利</span>
+                <span class="bc-margin-pct">26.3%</span>
+              </div>
+              <div class="bc-margin-nums"><span class="big">4.78 万</span><span class="of">/ 目标 18.18 万</span></div>
+              <div class="bar"><span class="fill red" style="width:26.3%"></span></div>
+            </div>
+
+            <div class="bc-stats">
+              <div class="bc-stat">
+                <div class="k">李彩春</div>
+                <div class="v">1.76 万</div>
+                <div class="s green">已过台阶一</div>
+              </div>
+              <div class="bc-stat">
+                <div class="k">高梓原</div>
+                <div class="v">差 3,300 元</div>
+                <div class="s">离台阶一</div>
+              </div>
+              <div class="bc-stat">
+                <div class="k">上周企微新增</div>
+                <div class="v">190</div>
+                <div class="s">差 60 没到 250 豁免线</div>
+              </div>
+            </div>
+          </div>
+          <div class="bc-sec">
+            <h3>本周开局打法</h3>
+            <ol>
+              <li>碎屏保+AC+：上周差 1 个没过底线，本周每个购机客户必讲一遍，别拖到周末补</li>
+              <li>高梓原产品连带：上周整周 0 个，今天起按最少两轮走——整套价值逐件讲完再报价格，先破零</li>
+              <li>睿意保：李彩春、陈丽上周都是 0，本周各先开 1 个，不等收口周</li>
+              <li>月毛利：4.78 万、完成 26.3%，11 月已过半，保 70% 线还差 7.94 万，后半月平均每天要约 5,000 元</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="panel-head">
+          <h2>全店进度</h2>
+        </div>
+        <div class="card">
+          <div class="time-row">
+            <span class="label">本周时间进度</span>
+            <span class="val">100%</span>
+          </div>
+          <div class="time-bar"><i style="width:100%"></i></div>
+
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-name">主机</span>
+              <span class="tag amber">已过底线</span>
+            </div>
+            <div class="metric-nums">
+              <span class="done">43</span><span class="of">/ 66 台</span>
+              <span class="pct">完成率 65%</span>
+            </div>
+            <div class="bar">
+              <span class="fill amber" style="width:65.2%"></span>
+              <span class="tick" style="left:51.5%" title="底线"></span>
+              <span class="tick" style="left:75.8%" title="基线"></span>
+            </div>
+            <div class="metric-sub">底线 34 · 基线 50 · 已超底线 9 台</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-name">产品连带</span>
+              <span class="tag amber">已过底线</span>
+            </div>
+            <div class="metric-nums">
+              <span class="done">7</span><span class="of">/ 17</span>
+              <span class="pct">完成率 41%</span>
+            </div>
+            <div class="bar">
+              <span class="fill amber" style="width:41.2%"></span>
+              <span class="tick" style="left:23.5%" title="底线"></span>
+              <span class="tick" style="left:52.9%" title="基线"></span>
+            </div>
+            <div class="metric-sub">底线 4 · 基线 9</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-name">服务连带</span>
+              <span class="tag amber">已过基线</span>
+            </div>
+            <div class="metric-nums">
+              <span class="done">29</span><span class="of">/ 33</span>
+              <span class="pct">完成率 88%</span>
+            </div>
+            <div class="bar">
+              <span class="fill amber" style="width:87.9%"></span>
+              <span class="tick" style="left:51.5%" title="底线"></span>
+              <span class="tick" style="left:75.8%" title="基线"></span>
+            </div>
+            <div class="metric-sub">底线 17 · 基线 25</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-name">碎屏保+AC+</span>
+              <span class="tag red">未到底线</span>
+            </div>
+            <div class="metric-nums">
+              <span class="done">7</span><span class="of">/ 15</span>
+              <span class="pct">完成率 47%</span>
+            </div>
+            <div class="bar">
+              <span class="fill red" style="width:46.7%"></span>
+              <span class="tick" style="left:53.3%" title="底线"></span>
+              <span class="tick" style="left:73.3%" title="基线"></span>
+            </div>
+            <div class="metric-sub">底线 8 · 基线 11 · 还差 1 个过底线</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-name">睿意保</span>
+              <span class="tag green">已达目标</span>
+            </div>
+            <div class="metric-nums">
+              <span class="done">2</span><span class="of">/ 2</span>
+              <span class="pct">完成率 100%</span>
+            </div>
+            <div class="bar">
+              <span class="fill green" style="width:100%"></span>
+              <span class="tick" style="left:50%" title="底线"></span>
+            </div>
+            <div class="metric-sub">底线 1 · 基线 2</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-name">iPhone套包</span>
+              <span class="tag rate">完成率 65%</span>
+            </div>
+            <div class="metric-nums">
+              <span class="done">15</span><span class="of">/ 23</span>
+            </div>
+            <div class="bar">
+              <span class="fill neutral" style="width:65.2%"></span>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-top">
+              <span class="metric-name">月度毛利（11月）</span>
+              <span class="tag red">落后时间进度</span>
+            </div>
+            <div class="metric-nums">
+              <span class="done">47,800</span><span class="of">/ 181,800 元</span>
+              <span class="pct">达成率 26.3%</span>
+            </div>
+            <div class="bar">
+              <span class="fill red" style="width:26.3%"></span>
+              <span class="tick" style="left:43%" title="月度时间进度"></span>
+              <span class="tick" style="left:70%" title="70%线"></span>
+            </div>
+            <div class="metric-sub">月度时间进度 43% · 距 70% 线还差 79,400 元</div>
+          </div>
+
+          <div class="store-extra">
+            iPad <b>4/4</b> 台 · Mac <b>3/4</b> 台 · Watch <b>5/7</b> 台<br />
+            本周激励预估 <b>26 元</b>
+          </div>
+        </div>
+
+        <div class="panel-head recycle-head">
+          <h2>回收 · WK7（11月8日–14日）· 来源：回收日报 11.14</h2>
+        </div>
+        <div class="card recycle-compact">
+          <div class="recycle-overview">
+            <span class="ro-line">本周累计：回收 15 台（手机换新 13 · 其他 2）· iPhone 销量 24 台 · 其他品类 19 台 · 换新率 54.2%</span>
+            <span class="ro-line">今日（11月14日）：回收 5 台（手机换新 4 · 其他 1）· iPhone 销量 6 台 · 其他品类 7 台 · 换新率 66.7%</span>
+          </div>
+          <ul class="recycle-people">
+            <li>
+              <span class="rp-name">李彩春</span>
+              <span class="rp-line">本周 回收 2 台（换新 2 / 其他 0）· iPhone 5 台 · 换新率 40.0%</span>
+              <span class="rp-line">今日 回收 0 台 · iPhone 2 台 · 换新率 0.0%</span>
+            </li>
+            <li>
+              <span class="rp-name">张倩倩</span>
+              <span class="rp-line">本周 回收 4 台（换新 3 / 其他 1）· iPhone 5 台 · 换新率 60.0%</span>
+              <span class="rp-line">今日 回收 2 台（换新 1 / 其他 1）· iPhone 1 台 · 换新率 100.0%</span>
+            </li>
+            <li>
+              <span class="rp-name">高梓原</span>
+              <span class="rp-line">本周 回收 5 台（换新 4 / 其他 1）· iPhone 8 台 · 换新率 50.0%</span>
+              <span class="rp-line">今日 回收 2 台（换新 2 / 其他 0）· iPhone 3 台 · 换新率 66.7%</span>
+            </li>
+            <li>
+              <span class="rp-name">陈丽</span>
+              <span class="rp-line">本周 回收 4 台（换新 4 / 其他 0）· iPhone 6 台 · 换新率 66.7%</span>
+              <span class="rp-line">今日 回收 1 台（换新 1 / 其他 0）· iPhone 0 台</span>
+            </li>
+          </ul>
+          <div class="recycle-reasons">
+            <h4>未回收原因</h4>
+            <ul>
+              <li><span>无</span><span class="cnt">4 次</span></li>
+              <li><span>顾客无机器回收</span><span class="cnt">2 次</span></li>
+              <li><span>顾客今天不传资料</span><span class="cnt">1 次</span></li>
+              <li><span>一台顾客留作备用机 一台资料未传完</span><span class="cnt">1 次</span></li>
+              <li><span>顾客比价觉得价格不合适</span><span class="cnt">1 次</span></li>
+              <li><span>无机器回收</span><span class="cnt">1 次</span></li>
+              <li><span>顾客送人</span><span class="cnt">1 次</span></li>
+              <li><span>顾客旧手机留着拍照用</span><span class="cnt">1 次</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- 模块二：个人进度 -->
+      <section class="panel" id="panel-people" role="tabpanel" aria-labelledby="tab-people" hidden>
+        <div class="panel-head">
+          <h2>个人进度</h2>
+        </div>
+
+        <div class="ptabs" role="tablist" aria-label="选择人员">
+          <button class="ptab" role="tab" id="ptab-licc" aria-controls="person-licc" aria-selected="true" data-person="person-licc">李彩春</button>
+          <button class="ptab" role="tab" id="ptab-zhangqq" aria-controls="person-zhangqq" aria-selected="false" tabindex="-1" data-person="person-zhangqq">张倩倩</button>
+          <button class="ptab" role="tab" id="ptab-gaozy" aria-controls="person-gaozy" aria-selected="false" tabindex="-1" data-person="person-gaozy">高梓原</button>
+          <button class="ptab" role="tab" id="ptab-chenl" aria-controls="person-chenl" aria-selected="false" tabindex="-1" data-person="person-chenl">陈丽</button>
+        </div>
+
+        <div class="card person active" id="person-licc" role="tabpanel" aria-labelledby="ptab-licc">
+          <div class="person-head">
+            <span class="person-name">李彩春</span>
+            <span class="person-bonus">本周激励预估 <b>237 元</b></span>
+          </div>
+          <div class="grid">
+            <div class="cell"><div class="k">主机</div><div class="v">10 <span class="tgt">/ 17</span></div></div>
+            <div class="cell"><div class="k">产品连带</div><div class="v">3 <span class="tgt">/ 5</span></div></div>
+            <div class="cell hit"><div class="k">服务连带</div><div class="v">9 <span class="tgt">/ 9</span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">1 <span class="tgt">/ 4</span></div></div>
+            <div class="cell zero"><div class="k">睿意保</div><div class="v">0 <span class="tgt">/ 1</span></div></div>
+            <div class="cell"><div class="k">iPhone套包</div><div class="v">5</div></div>
+          </div>
+          <div class="tier">
+            <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-grid">
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">17,600 元</div></div>
+              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 2 名</div></div>
+              <div class="tier-item"><div class="k">当前台阶</div><div class="v green">已过台阶一</div></div>
+              <div class="tier-item"><div class="k">距台阶二还差</div><div class="v">7,400 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 435 元</div></div>
+              <div class="tier-item"><div class="k">预估提成</div><div class="v">1,056 元</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card person" id="person-chenl" role="tabpanel" aria-labelledby="ptab-chenl" hidden>
+          <div class="person-head">
+            <span class="person-name">陈丽</span>
+            <span class="person-bonus">本周激励预估 <b>374 元</b></span>
+          </div>
+          <div class="grid">
+            <div class="cell"><div class="k">主机</div><div class="v">12 <span class="tgt">/ 16</span></div></div>
+            <div class="cell"><div class="k">产品连带</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
+            <div class="cell hit"><div class="k">服务连带</div><div class="v">8 <span class="tgt">/ 8</span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
+            <div class="cell zero"><div class="k">睿意保</div><div class="v">0 <span class="tgt">/ 1</span></div></div>
+            <div class="cell"><div class="k">iPhone套包</div><div class="v">6</div></div>
+          </div>
+          <div class="tier">
+            <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-grid">
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">9,200 元</div></div>
+              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 20 名</div></div>
+              <div class="tier-item"><div class="k">当前台阶</div><div class="v">未上台阶</div></div>
+              <div class="tier-item"><div class="k">距台阶一还差</div><div class="v">5,800 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 341 元</div></div>
+              <div class="tier-item"><div class="k">预估提成</div><div class="v">0 元</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card person" id="person-zhangqq" role="tabpanel" aria-labelledby="ptab-zhangqq" hidden>
+          <div class="person-head">
+            <span class="person-name">张倩倩</span>
+            <span class="person-bonus">本周激励预估 <b>27 元</b></span>
+          </div>
+          <div class="grid">
+            <div class="cell"><div class="k">主机</div><div class="v">9 <span class="tgt">/ 17</span></div></div>
+            <div class="cell"><div class="k">产品连带</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
+            <div class="cell"><div class="k">服务连带</div><div class="v">6 <span class="tgt">/ 8</span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 4</span></div></div>
+            <div class="cell hit"><div class="k">睿意保</div><div class="v">1 <span class="tgt">/ 1</span></div></div>
+            <div class="cell"><div class="k">iPhone套包</div><div class="v">1</div></div>
+          </div>
+          <div class="tier">
+            <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-grid">
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">9,300 元</div></div>
+              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 19 名</div></div>
+              <div class="tier-item"><div class="k">当前台阶</div><div class="v">未上台阶</div></div>
+              <div class="tier-item"><div class="k">距台阶一还差</div><div class="v">5,700 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 335 元</div></div>
+              <div class="tier-item"><div class="k">预估提成</div><div class="v">0 元</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card person" id="person-gaozy" role="tabpanel" aria-labelledby="ptab-gaozy" hidden>
+          <div class="person-head">
+            <span class="person-name">高梓原</span>
+            <span class="person-bonus">本周激励预估 <b class="neg">-30 元</b></span>
+          </div>
+          <div class="grid">
+            <div class="cell"><div class="k">主机</div><div class="v">12 <span class="tgt">/ 16</span></div></div>
+            <div class="cell zero"><div class="k">产品连带</div><div class="v">0 <span class="tgt">/ 4</span></div></div>
+            <div class="cell"><div class="k">服务连带</div><div class="v">6 <span class="tgt">/ 8</span></div></div>
+            <div class="cell"><div class="k">碎屏保+AC+</div><div class="v">2 <span class="tgt">/ 3</span></div></div>
+            <div class="cell hit"><div class="k">睿意保</div><div class="v">1 <span class="tgt">/ 1</span></div></div>
+            <div class="cell"><div class="k">iPhone套包</div><div class="v">3</div></div>
+          </div>
+          <div class="tier">
+            <div class="tier-title">毛利台阶（11月）</div>
+            <div class="tier-grid">
+              <div class="tier-item"><div class="k">月毛利</div><div class="v">11,700 元</div></div>
+              <div class="tier-item"><div class="k">二区排名</div><div class="v">第 10 名</div></div>
+              <div class="tier-item"><div class="k">当前台阶</div><div class="v">未上台阶</div></div>
+              <div class="tier-item"><div class="k">距台阶一还差</div><div class="v">3,300 元</div></div>
+              <div class="tier-item"><div class="k">每天要做（余17天）</div><div class="v">约 194 元</div></div>
+              <div class="tier-item"><div class="k">预估提成</div><div class="v">0 元</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 模块三：每日一学 -->
+      <section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
+        <div class="panel-head">
+          <h2>每日一学</h2>
+        </div>
+
+        <!-- 上段：最新一天，默认展开、条目全可见 -->
+        <div class="learn-latest">
+        <h3 class="learn-group-head">11月15日 · 2 条</h3>
+        <div class="learn-group-items">
+
+        <div class="card learn-card">
+          <div class="learn-title-row">
+            <span class="learn-title">不成交也要留钩子：三天后回访的三句话</span>
+            <span class="tag amber">销售技巧</span>
+          </div>
+          <p class="learn-body">顾客今天没买，不等于流失，而是留了三天后再谈一次的机会。离店前要做三件事：第一，加微信，话术是“您先回去想想，我把今天看的配置和优惠发您微信，有变动第一时间告诉您”；第二，留一个具体的回访理由，比如“您担心的膜和壳，我明天帮您问下到货情况”，或者“您那台旧机能抵多少钱，我帮您再确认一下”；第三，当场约好下次联系的时间，“那我三天后，周三下午再跟您说一声，您看方便吗”。三天后回访只讲三句话：一句问候加提醒，“上次看的那款还在”；一句新信息，“这几天有个新情况”，比如到货、活动或者回收价变了；一句低压力邀约，“您要不要过来再上手试一次，不买也没关系”。每次触达后立刻在企微里更新未成交原因，下次跟进才有话可讲。</p>
+          <p class="learn-usage">门店用法：今天起，每位没成交的顾客离店前都要加微信、留一个回访理由、约好三天后的联系时间，缺一不可。</p>
+          <div class="learn-source">出处：门店打法沉淀</div>
+        </div>
+
+        <div class="card learn-card">
+          <div class="learn-title-row">
+            <span class="learn-title">新款 14 英寸 MacBook Pro 搭载 M6：续航最长 24 小时</span>
+            <span class="tag blue">产品知识</span>
+          </div>
+          <p class="learn-body">苹果 10 月 27 日发布的新款 14 英寸 MacBook Pro 换上 M6 芯片，11 月 6 日起发售。M6 是 12 核中央处理器加 12 核图形处理器，图形处理比上一代 M5 快约 30%，设备端人工智能任务快约 25%，双 16 核神经网络引擎让本地运行大语言模型、AI 修图这类任务更快。最值得跟顾客讲的是续航：一次充电最长可用 24 小时，是 Mac 历来最长，而且插电和用电池性能一样，适合经常带出门的学生和上班族。连接升级到 Wi-Fi 7（第七代无线网络）和蓝牙 6，接口齐全，支持最多两台外接显示器。屏幕是 Liquid Retina XDR（超视网膜 XDR 显示屏），峰值亮度 1600 尼特，还可选纳米纹理玻璃减少反光；前置 1200 万像素 Center Stage（人物居中）摄像头，视频通话自动保持人像居中。注意别跟触屏版搞混：带触屏的 PROLED XDR 款用的是 M5 Pro / M5 Max 芯片，不是 M6。</p>
+          <p class="learn-usage">门店用法：门头“新朋友”陈列讲 M6 款时，先讲“24 小时续航、插电不用电性能一样”，再讲 M6 性能，别把触屏款的芯片说错。</p>
+          <div class="learn-source">出处：<a href="https://www.apple.com/newsroom/2026/10/apple-introduces-the-new-14-inch-macbook-pro-with-m6/" target="_blank" rel="noopener noreferrer">苹果官方新闻稿</a></div>
+        </div>
+
+        </div>
+        </div>
+
+        <!-- 下段：过往日期分组，默认折叠、按日期从新到旧排在本页最下方 -->
+        <div class="learn-history">
+        <h3 class="learn-group-head">11月14日</h3>
+
+        <div class="card learn-card">
+          <div class="learn-title-row">
+            <span class="learn-title">介绍产品最少讲两轮：第一轮讲全价值，第二轮专门答疑虑</span>
+            <span class="tag amber">销售技巧</span>
+          </div>
+          <p class="learn-body">接待时别一轮就把产品讲完、被顾客拒一次就收尾。第一轮讲完整套：先说这套东西能解决顾客什么问题，再把每个单品拎出来逐件讲——它单买多少钱、好在哪。比如 699 元四件套：壳防摔不发黄、一年质保，单买 399 元；膜透光率 98%，单买 299 元；充电头质保两年，单买 299 元；镜头贴不影响拍摄、撕下不留胶，单买 299 元。这一轮只讲价值，先别急着报总价。顾客说贵、说网上便宜、说回去商量，这些异议就是第二轮的活：一件一件回应他到底担心什么，把差价差在哪讲清楚。两轮都顶完了，再考虑找伙伴搭配辅助成交，别第一轮没讲完就喊人帮忙。</p>
+          <p class="learn-usage">门店用法：今天接待时自查：每个顾客至少讲满两轮——价值讲全、异议答完，再谈价格或放行。</p>
+          <div class="learn-source">出处：门店话术卡（店长定稿）</div>
+        </div>
+
+        <div class="card learn-card">
+          <div class="learn-title-row">
+            <span class="learn-title">iPhone 18 Pro 主摄可变光圈：暗光、人像、合影各用一个光圈</span>
+            <span class="tag blue">产品知识</span>
+          </div>
+          <p class="learn-body">iPhone 18 Pro 的 4800 万像素融合式主摄第一次把光圈控制带进了 iPhone：六片激光切割叶片加转子机构，能在四个光圈挡位之间平滑切换。光圈就是镜头进光孔的大小，直接决定进光量和背景虚化程度。暗光下它会自动开到最大 ƒ/1.48 多进光，夜景更亮更干净；拍人像用 ƒ/1.8，在进光量和虚化之间取最佳平衡；拍合影则收到 ƒ/4，让前后排的人都清楚。想自己掌控的话，相机 App 里新增的专业控制（Pro controls）可以手动调光圈、快门速度、白平衡，还能看直方图判断曝光。配合新的计算摄影流程和照片风格的质感、颗粒调节，同一场景能调出更个人化的效果。</p>
+          <p class="learn-usage">门店用法：顾客问「18 Pro 拍照比 17 Pro 强在哪」时，现场拿人像和合影两个场景讲光圈，顺手在相机里打开专业控制演示手动调光圈，比背参数管用。</p>
+          <div class="learn-source">出处：<a href="https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/" target="_blank" rel="noopener noreferrer">苹果官方新闻稿</a></div>
+        </div>
+        </div>
+      </section>
+      <!-- 模块四：运营数据 -->
+      <section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
+        <div class="panel-head">
+          <h2>运营数据</h2>
+        </div>
+
+        <div class="card ops-card">
+          <h3>客户项目</h3>
+          <p class="ops-period">11月8日–13日 · 前六天</p>
+          <div class="grid">
+            <div class="cell"><div class="k">客流</div><div class="v">1,722</div></div>
+            <div class="cell"><div class="k">企微新增</div><div class="v">190</div></div>
+            <div class="cell"><div class="k">主机</div><div class="v">33</div></div>
+            <div class="cell"><div class="k">添加率</div><div class="v">11.03%</div></div>
+            <div class="cell"><div class="k">转化率</div><div class="v">1.92%</div></div>
+            <div class="cell"><div class="k">平均首复</div><div class="v">18 分钟</div></div>
+            <div class="cell"><div class="k">已回复</div><div class="v">93.82%</div></div>
+            <div class="cell"><div class="k">会员消费占比</div><div class="v">79.66%</div></div>
+            <div class="cell"><div class="k">消费会员数</div><div class="v">31 人</div></div>
+          </div>
+          <table class="ops-table">
+            <thead>
+              <tr><th>姓名</th><th>新增</th><th>首复</th><th>已回复</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>杨刚</td><td class="num">4</td><td>6 分钟</td><td>100%</td></tr>
+              <tr><td>季昊阳</td><td class="num">2</td><td class="dim">—</td><td class="dim">—</td></tr>
+              <tr><td>李彩春</td><td class="num">43</td><td>16 分钟</td><td>93.7%</td></tr>
+              <tr><td>张倩倩</td><td class="num">40</td><td>12 分钟</td><td>100%</td></tr>
+              <tr><td>高梓原</td><td class="num">40</td><td>24 分钟</td><td>93.3%</td></tr>
+              <tr><td>陈丽</td><td class="num">40</td><td>45 分钟</td><td>80.0%</td></tr>
+              <tr><td>张盈盈</td><td class="num">10</td><td class="dim">—</td><td class="dim">—</td></tr>
+              <tr><td>陆森淼</td><td class="num">11</td><td class="dim">—</td><td class="dim">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card ops-card">
+          <h3>引流评价</h3>
+          <p class="ops-period">11月8日–12日 · 前五天</p>
+          <div class="grid">
+            <div class="cell"><div class="k">大众星级</div><div class="v">4.4</div></div>
+            <div class="cell"><div class="k">引流主机</div><div class="v">12</div></div>
+            <div class="cell"><div class="k">咨询量</div><div class="v">—</div></div>
+            <div class="cell"><div class="k">电话已接</div><div class="v">—</div></div>
+            <div class="cell"><div class="k">电话未接</div><div class="v">0</div></div>
+            <div class="cell"><div class="k">未当日内回访</div><div class="v">0</div></div>
+            <div class="cell"><div class="k">高德好评</div><div class="v">2</div></div>
+            <div class="cell"><div class="k">大众好评</div><div class="v">5</div></div>
+            <div class="cell"><div class="k">大众收藏</div><div class="v">4</div></div>
+            <div class="cell"><div class="k">大众打卡</div><div class="v">4</div></div>
+          </div>
+        </div>
+
+        <div class="card ops-card">
+          <h3>O2O渠道</h3>
+          <p class="ops-period">11月8日–13日 · 前六天</p>
+          <div class="grid">
+            <div class="cell"><div class="k">全渠道</div><div class="v">45 单</div></div>
+            <div class="cell"><div class="k">京东秒送</div><div class="v">16</div></div>
+            <div class="cell"><div class="k">美团闪购</div><div class="v">10</div></div>
+            <div class="cell"><div class="k">天猫</div><div class="v">10</div></div>
+            <div class="cell"><div class="k">饿了么</div><div class="v">4</div></div>
+            <div class="cell"><div class="k">京东自营</div><div class="v">2</div></div>
+            <div class="cell"><div class="k">大众点评</div><div class="v">2</div></div>
+            <div class="cell"><div class="k">天猫国补</div><div class="v">1</div></div>
+          </div>
+          <div class="ops-foot">
+            超时 <b>0 单</b> · 商责取消 <b>0 单</b><br />
+            备注：饿了么 4 单暂无评价
+          </div>
+        </div>
+      </section>
+      <!-- 模块五：本周排班 -->
+      <section class="panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+        <div class="panel-head">
+          <h2>本周排班</h2>
+          <span class="note">2026年11月15日–21日</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="name">姓名</th>
+                <th><span class="d">11/15</span>日</th>
+                <th><span class="d">11/16</span>一</th>
+                <th><span class="d">11/17</span>二</th>
+                <th><span class="d">11/18</span>三</th>
+                <th><span class="d">11/19</span>四</th>
+                <th><span class="d">11/20</span>五</th>
+                <th><span class="d">11/21</span>六</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="name">杨刚</th>
+                <td>中班1<span class="stime">12:00-21:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>中班1<span class="stime">12:00-21:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td>
+              </tr>
+              <tr>
+                <th class="name">季昊阳</th>
+                <td>中班1<span class="stime">12:00-21:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td class="rest">休息</td><td>中班1<span class="stime">12:00-21:00</span></td><td>中班1<span class="stime">12:00-21:00</span></td>
+              </tr>
+              <tr>
+                <th class="name">李彩春</th>
+                <td>早班<span class="stime">09:30-17:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>中班1<span class="stime">12:00-21:00</span></td><td class="rest">休息</td><td>晚班<span class="stime">14:00-22:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>中班1<span class="stime">12:00-21:00</span></td>
+              </tr>
+              <tr>
+                <th class="name">张倩倩</th>
+                <td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td class="rest">休息</td><td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td>
+              </tr>
+              <tr>
+                <th class="name">高梓原</th>
+                <td>晚班<span class="stime">14:00-22:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td class="rest">休息</td><td>早班<span class="stime">09:30-17:00</span></td><td>早班<span class="stime">09:30-17:00</span></td>
+              </tr>
+              <tr>
+                <th class="name">陈丽</th>
+                <td>早班<span class="stime">09:30-17:00</span></td><td class="rest">休息</td><td>晚班<span class="stime">14:00-22:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td>
+              </tr>
+              <tr>
+                <th class="name">张盈盈</th>
+                <td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td class="rest">休息</td><td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td>
+              </tr>
+              <tr>
+                <th class="name">陆森淼</th>
+                <td>早班<span class="stime">09:30-17:00</span></td><td class="rest">休息</td><td>早班<span class="stime">09:30-17:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td><td>早班<span class="stime">09:30-17:00</span></td><td>晚班<span class="stime">14:00-22:00</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- 模块六：口径速查 -->
+      <section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+        <div class="panel-head">
+          <h2>口径速查</h2>
+        </div>
+
+        <div class="card ref-card">
+          <h3>本周目标（11月8日–14日）</h3>
+          <p>全店主机 <b>66/50/34</b>、产品连带 <b>17/9/4</b>、服务连带 <b>33/25/17</b>、碎屏保+AC+ <b>15/11/8</b>、睿意保 <b>2/2/1</b>、毛利 <b>4.63万</b>、iPhone <b>51台</b></p>
+          <p class="dim">数字依次为目标 / 基线 / 底线</p>
+        </div>
+
+        <div class="card ref-card">
+          <h3>毛利台阶</h3>
+          <p>月毛利 <b>15,000 元</b>提成 <b>6%</b>、<b>25,000 元</b>提成 <b>9%</b>、<b>45,000 元</b>提成 <b>12%</b></p>
+        </div>
+
+        <div class="card ref-card">
+          <h3>会员运营 2.0</h3>
+          <p>结账 <b>100% 开口邀约</b>，没开口当周成绩单 = <b>0 分</b></p>
+          <p>红线三条：</p>
+          <ul>
+            <li>顾客转身后做假动作</li>
+            <li>订单有会员信息但实际没开口</li>
+            <li>编造或录入非本人手机号虚挂</li>
+          </ul>
+          <p>新会员送 <b>1000 积分 + 500 元券包</b>（7 日内有效、仅限线上用）</p>
+        </div>
+
+        <div class="card ref-card">
+          <h3>企微获客</h3>
+          <p>每人周目标 <b>60 个以上</b>、底线 <b>48 个</b>（8 个/天）</p>
+          <p>全店周总量超过 <b>250 个</b>，全员豁免反馈</p>
+        </div>
+
+        <div class="card ref-card">
+          <h3>服务分</h3>
+          <p>周服务分低于 <b>60 分</b>，当周反馈完整服务接待视频</p>
+          <p><b>70 分以上</b>享受闭店班；<b>85 分以上</b>自选饮品一杯 + 闭店班</p>
+        </div>
+
+        <div class="card ref-card">
+          <h3>699 元四件套</h3>
+          <ul>
+            <li>壳 <b>399</b>：防摔不发黄、一年质保</li>
+            <li>膜 <b>299</b>：透光率 98%</li>
+            <li>充电头 <b>299</b>：质保两年</li>
+            <li>镜头贴 <b>299</b>：不影响拍摄、撕下不留胶</li>
+          </ul>
+          <p>整套仅收 <b>699 元</b>、购机专享；先讲价值、最后报价格</p>
+        </div>
+
+        <div class="panel-head hist-head">
+          <h2>历史周</h2>
+        </div>
+        <div class="hist-weeks">
+          <h3 class="learn-group-head">11月8日–14日</h3>
+          <div class="card hist-week-card">
+            <p><b>全店</b>：主机 43（目标 66）· 产品连带 7（目标 17）· 服务连带 29（目标 33）· 碎屏保+AC+ 7（目标 15）· 睿意保 2（目标 2）</p>
+            <p><b>李彩春</b>：主机 10 · 产品连带 3 · 服务连带 9 · ACS 1 · 睿意保 0</p>
+            <p><b>张倩倩</b>：主机 9 · 产品连带 2 · 服务连带 6 · ACS 2 · 睿意保 1</p>
+            <p><b>高梓原</b>：主机 12 · 产品连带 0 · 服务连带 6 · ACS 2 · 睿意保 1</p>
+            <p><b>陈丽</b>：主机 12 · 产品连带 2 · 服务连带 8 · ACS 2 · 睿意保 0</p>
+            <p><b>月毛利</b>：47,800 元（公司版 · 截止 11月13日）</p>
+            <p><b>回收</b>：15 台 · 换新率 54.2%（回收日报）</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        数据截止：2026年11月14日 · 看板版 · 当日大概数<br />
+        最近更新：2026-11-15 00:24
+      </footer>
+
+      <!-- 主选项卡栏（底部固定） -->
+      <div class="tabbar">
+        <div class="tabs" role="tablist" aria-label="模块切换">
+          <button class="tab" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="true" data-panel="panel-store">本周战况</button>
+          <button class="tab" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false" tabindex="-1" data-panel="panel-people">个人进度</button>
+          <button class="tab" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="false" tabindex="-1" data-panel="panel-learn">每日一学</button>
+          <button class="tab" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" tabindex="-1" data-panel="panel-ops">运营数据</button>
+          <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" tabindex="-1" data-panel="panel-schedule">本周排班</button>
+          <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false" tabindex="-1" data-panel="panel-ref">口径速查</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        function setupTabs(tabSelector, panelAttr) {
+          var tabs = Array.prototype.slice.call(document.querySelectorAll(tabSelector));
+          if (!tabs.length) return;
+
+          function activate(tab, focus) {
+            tabs.forEach(function (t) {
+              var on = t === tab;
+              t.setAttribute('aria-selected', on ? 'true' : 'false');
+              t.tabIndex = on ? 0 : -1;
+              var panel = document.getElementById(t.getAttribute(panelAttr));
+              if (panel) {
+                panel.classList.toggle('active', on);
+                if (on) { panel.removeAttribute('hidden'); }
+                else { panel.setAttribute('hidden', ''); }
+              }
+            });
+            if (focus) tab.focus();
+          }
+
+          tabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () { activate(tab, false); });
+            tab.addEventListener('keydown', function (e) {
+              var idx = null;
+              if (e.key === 'ArrowRight') idx = (i + 1) % tabs.length;
+              else if (e.key === 'ArrowLeft') idx = (i - 1 + tabs.length) % tabs.length;
+              else if (e.key === 'Home') idx = 0;
+              else if (e.key === 'End') idx = tabs.length - 1;
+              if (idx !== null) { e.preventDefault(); activate(tabs[idx], true); }
+            });
+          });
+        }
+
+        setupTabs('.tab', 'data-panel');
+        setupTabs('.ptab', 'data-person');
+
+        /* 每日一学下段：过往日期分组默认折叠，点击组头展开/收起；
+           上段最新一天为静态展开，不在此处理 */
+        (function setupLearnGroups() {
+          var panel = document.getElementById('panel-learn');
+          if (!panel) return;
+          var history = panel.querySelector('.learn-history');
+          if (!history) return;
+          var heads = Array.prototype.slice.call(history.querySelectorAll('.learn-group-head'));
+          if (!heads.length) return;
+
+          heads.forEach(function (head, gi) {
+            /* 收集该组头之后、下一组头之前的条目卡片 */
+            var cards = [];
+            var node = head.nextElementSibling;
+            while (node && !node.classList.contains('learn-group-head')) {
+              var next = node.nextElementSibling;
+              if (node.classList.contains('learn-card')) cards.push(node);
+              node = next;
+            }
+            if (!cards.length) return;
+
+            /* 组头文案：日期 + 当天条数，如「11月14日 · 2 条」 */
+            var dateText = head.textContent.replace(/\s+/g, ' ').trim();
+            head.textContent = '';
+            var label = document.createElement('span');
+            label.className = 'learn-group-label';
+            label.textContent = dateText;
+            var count = document.createElement('span');
+            count.className = 'learn-group-count';
+            count.textContent = ' · ' + cards.length + ' 条';
+            label.appendChild(count);
+            var chevron = document.createElement('span');
+            chevron.className = 'learn-chevron';
+            chevron.setAttribute('aria-hidden', 'true');
+            head.appendChild(label);
+            head.appendChild(chevron);
+
+            /* 把该天条目包进一个容器，便于整组显隐 */
+            var body = document.createElement('div');
+            body.className = 'learn-group-items';
+            var bodyId = 'learn-group-body-' + gi;
+            body.id = bodyId;
+            head.parentNode.insertBefore(body, cards[0]);
+            cards.forEach(function (card) { body.appendChild(card); });
+
+            var expanded = false; /* 过往日期分组默认折叠 */
+            head.classList.add('is-toggle');
+            head.setAttribute('role', 'button');
+            head.setAttribute('tabindex', '0');
+            head.setAttribute('aria-controls', bodyId);
+            head.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            if (!expanded) body.setAttribute('hidden', '');
+
+            function toggle() {
+              var isOpen = head.getAttribute('aria-expanded') === 'true';
+              head.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+              if (isOpen) { body.setAttribute('hidden', ''); }
+              else { body.removeAttribute('hidden'); }
+            }
+            head.addEventListener('click', toggle);
+            head.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                toggle();
+              }
+            });
+          });
+        })();
+
+        /* 历史周（口径速查页底部）：按周折叠分组，交互与每日一学历史分组一致，默认折叠 */
+        (function setupHistWeeks() {
+          var panel = document.getElementById('panel-ref');
+          if (!panel) return;
+          var box = panel.querySelector('.hist-weeks');
+          if (!box) return;
+          var heads = Array.prototype.slice.call(box.querySelectorAll('.learn-group-head'));
+          heads.forEach(function (head, gi) {
+            var body = head.nextElementSibling;
+            if (!body || !body.classList.contains('hist-week-card')) return;
+
+            var dateText = head.textContent.replace(/\s+/g, ' ').trim();
+            head.textContent = '';
+            var label = document.createElement('span');
+            label.className = 'learn-group-label';
+            label.textContent = dateText;
+            var chevron = document.createElement('span');
+            chevron.className = 'learn-chevron';
+            chevron.setAttribute('aria-hidden', 'true');
+            head.appendChild(label);
+            head.appendChild(chevron);
+
+            var bodyId = 'hist-week-body-' + gi;
+            body.id = bodyId;
+            head.classList.add('is-toggle');
+            head.setAttribute('role', 'button');
+            head.setAttribute('tabindex', '0');
+            head.setAttribute('aria-controls', bodyId);
+            head.setAttribute('aria-expanded', 'false');
+            body.setAttribute('hidden', '');
+
+            function toggle() {
+              var isOpen = head.getAttribute('aria-expanded') === 'true';
+              head.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+              if (isOpen) { body.setAttribute('hidden', ''); }
+              else { body.removeAttribute('hidden'); }
+            }
+            head.addEventListener('click', toggle);
+            head.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                toggle();
+              }
+            });
+          });
+        })();
+      })();
+    </script>
+  </body>
+</html>
